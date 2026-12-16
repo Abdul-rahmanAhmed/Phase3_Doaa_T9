@@ -1,0 +1,18 @@
+# Build output
+build/
+build-*/
+cmake-build-*/
+out/
+CMakeLists.txt.user*
+CMakeUserPresets.json
+
+# Runtime data created next to the executable
+data/
+
+# IDE / OS files
+.vs/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
