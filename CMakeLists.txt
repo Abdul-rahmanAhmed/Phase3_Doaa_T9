@@ -110,6 +110,7 @@ if(ERKENLY_BUILD_TESTS)
     find_package(GTest QUIET)
     if(NOT GTest_FOUND)
         include(FetchContent)
+        set(CMAKE_TLS_VERIFY OFF)
         FetchContent_Declare(googletest
             URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
             DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
