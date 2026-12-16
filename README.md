@@ -16,6 +16,20 @@ application with a Qt 6 graphical interface**, structured as **Model–View–Co
 
 ---
 
+## Team
+
+This is a GitHub repository for the Cairo University Fundamentals of Software Engineering course, made by:
+
+| Name | ID |
+|---|---|
+| Abdulrahman Ahmed (team leader) | 20256095 |
+| Ziad Reda | 20256077 |
+| Youssef El-Maghraby | 20256050 |
+| Mazen Abdelkhalek | 20256072 |
+| Omar Ashraf | 20256013 |
+
+---
+
 ## 1. Features
 
 | Area | What you can do | Requirements |
