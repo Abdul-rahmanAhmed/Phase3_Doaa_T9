@@ -1,0 +1,272 @@
+{
+  "tests": 52,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "ErkenlyTest",
+      "tests": 52,
+      "testsuite": [
+        {
+          "name": "DataSurvivesRestart",
+          "file": "C:\/Projects\/Erkenly\/tests\/PersistenceTests.cpp",
+          "line": 17
+        },
+        {
+          "name": "CorruptDataFileIsReported",
+          "file": "C:\/Projects\/Erkenly\/tests\/PersistenceTests.cpp",
+          "line": 44
+        },
+        {
+          "name": "AT31_OnlineAndGateVisitorRequests",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 24
+        },
+        {
+          "name": "AT32_AdministratorEntersVisitorDetails",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 35
+        },
+        {
+          "name": "AT33_VisitorZoneAvailabilityChecked",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 54
+        },
+        {
+          "name": "AT34_TemporaryQrWithAccessPeriod",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 70
+        },
+        {
+          "name": "AT35_VisitorNotifiedWithPass",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 96
+        },
+        {
+          "name": "AT45_AdministratorManagesAccountsAndPermits",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 112
+        },
+        {
+          "name": "AT46_ZonesAndReports",
+          "file": "C:\/Projects\/Erkenly\/tests\/VisitorAndAdminTests.cpp",
+          "line": 141
+        },
+        {
+          "name": "AT36_OnlySecurityRecordsViolations",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 19
+        },
+        {
+          "name": "AT37_LookupRegisteredVehicle",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 30
+        },
+        {
+          "name": "AT38_AT39_ViolationDetailsAndFine",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 39
+        },
+        {
+          "name": "AT40_OwnerNotifiedBySmsAndPortal",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 61
+        },
+        {
+          "name": "AT41_UsersSeeOnlyTheirOwnFines",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 79
+        },
+        {
+          "name": "AT42_PayFinesAndRestorePrivileges",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 93
+        },
+        {
+          "name": "AT44_ViolationEscalationAlerts",
+          "file": "C:\/Projects\/Erkenly\/tests\/EnforcementTests.cpp",
+          "line": 125
+        },
+        {
+          "name": "AT21_SensorReadingsUpdateAvailability",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 31
+        },
+        {
+          "name": "AT22_OfflineSensorShowsDelayedStatus",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 44
+        },
+        {
+          "name": "AT23_ZonesListedByCategory",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 61
+        },
+        {
+          "name": "AT24_NavigationOnlyToAuthorizedZones",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 72
+        },
+        {
+          "name": "AT25_StaffZoneOnlyForVerifiedTeachingStaff",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 83
+        },
+        {
+          "name": "AT26_ReservationsOnlyWhenEnabled",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 99
+        },
+        {
+          "name": "AT27_ReservationPreconditions",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 111
+        },
+        {
+          "name": "AT28_NoOverlappingReservations",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 135
+        },
+        {
+          "name": "AT29_ReservationCodeAndAvailability",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 146
+        },
+        {
+          "name": "AT30_NoShowReleasedAfterGracePeriod",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 160
+        },
+        {
+          "name": "UC05_ArrivalActivatesAndExitCompletesReservation",
+          "file": "C:\/Projects\/Erkenly\/tests\/ParkingTests.cpp",
+          "line": 179
+        },
+        {
+          "name": "AT16_VerifyByRfidOrQr",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 22
+        },
+        {
+          "name": "AT17_RfidAndQrReturnSamePermit",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 38
+        },
+        {
+          "name": "AT18_GateChecksPermitValidity",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 50
+        },
+        {
+          "name": "AT19_CategoryAccessRules",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 68
+        },
+        {
+          "name": "AT20_EntryAndExitUpdateOccupancy",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 79
+        },
+        {
+          "name": "AT43_SecurityAlertsForFailedVerification",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 100
+        },
+        {
+          "name": "ForgedQrCodeRejected",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccessControlTests.cpp",
+          "line": 120
+        },
+        {
+          "name": "AT07_SubmitVehicleRegistrationRequest",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 16
+        },
+        {
+          "name": "UC02_DocumentTypeAndSizeAreValidated",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 35
+        },
+        {
+          "name": "AT08_DuplicatePlateRejected",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 43
+        },
+        {
+          "name": "AT09_VehicleLimitPerCategory",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 54
+        },
+        {
+          "name": "AT10_FeeCalculatedByCategory",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 62
+        },
+        {
+          "name": "AT11_PayRegistrationFeeOnline",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 75
+        },
+        {
+          "name": "AT12_TimeoutIsVerifiedBeforeRetrying",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 87
+        },
+        {
+          "name": "UC02_FailedPaymentDoesNotCreateRequest",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 113
+        },
+        {
+          "name": "AT13_AdministratorApprovesAndRejects",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 127
+        },
+        {
+          "name": "AT14_PermitLinkedToRfidCard",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 147
+        },
+        {
+          "name": "AT15_UniqueQrCodePerPermit",
+          "file": "C:\/Projects\/Erkenly\/tests\/VehicleAndPaymentTests.cpp",
+          "line": 158
+        },
+        {
+          "name": "AT01_CreateAccountWithUniversityInformation",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 11
+        },
+        {
+          "name": "AT02_DirectoryVerificationAndActivationCode",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 26
+        },
+        {
+          "name": "AT03_LoginWithEmailAndPassword",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 48
+        },
+        {
+          "name": "AT04_AccountLockedAfterFiveFailures",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 58
+        },
+        {
+          "name": "AT05_Logout",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 74
+        },
+        {
+          "name": "AT06_PasswordReset",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 86
+        },
+        {
+          "name": "ManagementSignIn",
+          "file": "C:\/Projects\/Erkenly\/tests\/AccountTests.cpp",
+          "line": 97
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+# Erkenly – Refined Design (Phase 3)
+
+This document explains how the Phase 2 models were turned into code: the MVC
+architecture, how SOLID was applied, how every class of the class diagram is
+implemented, **which extra classes were needed**, every place where the code
+differs from a diagram (and why), the decisions agreed with the project owner,
+and requirement → code → test traceability.
+
+---
+
+## 1. Architecture (MVC)
+
+```
+            +---------------------------- View (Qt 6 Widgets) ----------------------------+
+            | MainWindow, LoginView, CampusUserView, AdminView, SecurityView, ManagerView, |
+            | SimulatorWindow, RegisterVehicleDialog, PaymentDialog, QrPassDialog, ...     |
+            +---------------------------------------+--------------------------------------+
+                         user actions |                         ^ "model changed" (refresh)
+                                      v                         |
+            +------------------------- Controller (plain C++17) ------------------------+
+            | ApplicationController -> AuthController, VehicleController,                |
+            | ParkingController, EnforcementController, VisitorController,               |
+            | AdminController, ReportController, SimulationController                    |
+            +---------------------------------------+------------------------------------+
+                                                    | calls the domain operations
+                                                    v
+            +------------------------------ Model (plain C++17) -------------------------+
+            | ParkingSystem (model root) + the 28 classes of the Phase 2 class diagram    |
+            +---------------------------------------+------------------------------------+
+                                                    | IDataStore (interface)
+                                                    v
+                                      JsonDataStore  ->  data/*.json
+```
+
+* **Model** (`src/model`) contains the classes of the class diagram. They hold the
+  business rules (validation, state transitions, fee and fine calculation, access
+  decisions). The model does not depend on Qt or on the persistence format.
+* **Controller** (`src/controller`) – one controller per use-case area. It checks the
+  session/role (NFR-03, NFR-04), calls the domain operations, translates domain
+  errors into `OpResult` messages, saves the data (`commit`) and notifies the view.
+  Controllers do not depend on Qt either, so the automated tests drive the exact
+  same code paths as the GUI.
+* **View** (`src/view`) – Qt widgets only: forms, tables, the campus map, QR
+  rendering, dialogs. Views never change model objects directly; they call controllers.
+* **Persistence** (`src/persistence`) – `IDataStore` interface with the
+  `JsonDataStore` implementation (one JSON file per entity type).
+
+### How the domain reaches system-wide data
+Several class-diagram operations need system-wide look-ups but have no parameter
+for them (e.g. `User::viewParkingMap()`, `Administrator::approveVehicleRequest(requestId)`,
+`AccessLog::getEventsByPeriod(start, end)`). The extra class **`ParkingSystem`**
+is the aggregate root that owns every entity; the application (or a test fixture)
+binds it once (`ParkingSystem::bind`) and the domain uses `ParkingSystem::current()`.
+This keeps the diagram's signatures unchanged.
+
+---
+
+## 2. Object-oriented principles
+
+| Principle | Where |
+|---|---|
+| **Encapsulation** | All attributes are private/protected exactly as in the diagram (`-` / `#`); state changes only through operations (e.g. `Fine::markPaid()`, `Permit::revoke()`, `Reservation::expire()`). Persistence restores private state through friendship instead of public setters. |
+| **Inheritance** | `User` ← `Student`, `Faculty`, `Staff`, `Administrator`, `SecurityPersonnel`; `Permit` ← `UniversityPermit`, `VisitorPermit` (the generalizations of the class diagram). |
+| **Polymorphism** | `User::getCategory()` / `isAuthorizedForZone()` and `Permit::getCredentialType()` / `validateAccess()` are virtual. `Permit::isValid()` is a template method that calls the subclass' `validateAccess(now)`; the gate (`PermitVerifier::checkRestrictions`) treats RFID university permits and QR visitor passes uniformly. |
+| **Abstraction** | `User` and `Permit` are abstract (pure virtual functions); `IDataStore` abstracts persistence; `PaymentGateway` and `NavigationService` are adapters for external systems. |
+
+## 3. SOLID in the refined design
+
+| Principle | Application |
+|---|---|
+| **S**ingle responsibility | Model classes own their rules; `LoginAttemptTracker` only counts failed logins; `PasswordHasher` only hashes; `JsonDataStore` only serialises; each controller handles one use-case area; each view one role. |
+| **O**pen/closed | New user categories or permit types are added by subclassing `User`/`Permit` without changing the gate logic; all business values are in `ParkingRules`; another storage (e.g. SQLite) is a new `IDataStore` implementation. |
+| **L**iskov substitution | Any `User` subclass can be passed where a `User` is expected (zone checks, notifications); any `Permit` subclass works with `PermitVerifier`, `GateBarrier` and `Permit::isValid()`. |
+| **I**nterface segregation | Views depend only on the controller they use (`app.parking()`, `app.enforcement()`, …), not on one large service; `IDataStore` has just `load`, `save`, `dataDirectory`. |
+| **D**ependency inversion | Controllers depend on the `IDataStore` abstraction, not on JSON; `Payment` talks to a `PaymentGateway` pointer whose virtual methods can be replaced by a real provider adapter. |
+
+---
+
+## 4. Class-diagram classes (all 28 implemented)
+
+Files are under `src/model/`. Several small classes share one `.cpp` file; each class has its own header.
+
+| Class | Header | Implementation |
+|---|---|---|
+| `<<abstract>> User` | `User.h` | `User.cpp` |
+| `Student`, `Faculty`, `Staff` | `Student.h`, `Faculty.h`, `Staff.h` | `CampusUsers.cpp` |
+| `Administrator` | `Administrator.h` | `Administrator.cpp` |
+| `SecurityPersonnel` | `SecurityPersonnel.h` | `SecurityPersonnel.cpp` |
+| `UniversityManager` | `UniversityManager.h` | `UniversityManager.cpp` |
+| `Vehicle` | `Vehicle.h` | `Vehicle.cpp` |
+| `VehicleRegistrationRequest` | `VehicleRegistrationRequest.h` | `VehicleRegistrationRequest.cpp` |
+| `<<abstract>> Permit`, `UniversityPermit`, `VisitorPermit` | `Permit.h`, `UniversityPermit.h`, `VisitorPermit.h` | `Permits.cpp` |
+| `Visitor` | `Visitor.h` | `Visitor.cpp` |
+| `ParkingZone`, `ParkingSpace`, `Reservation`, `ParkingSensor`, `<<external>> NavigationService` | own headers | `ParkingInfrastructure.cpp` |
+| `PermitVerifier`, `GateBarrier`, `AccessLog`, `SecurityAlert` | own headers | `AccessControl.cpp` |
+| `Violation`, `Fine`, `Payment`, `<<external>> PaymentGateway` | own headers | `Enforcement.cpp` |
+| `Notification` | `Notification.h` | `Notification.cpp` |
+| `Report` | `Report.h` | `Report.cpp` |
+
+Associations are implemented as members: owning `std::shared_ptr` for
+composition/aggregation and forward links (e.g. `ParkingZone` → `ParkingSpace`,
+`Violation` → `Fine`, `User` → `Vehicle`), `std::weak_ptr` for back-links
+(e.g. `Vehicle` → owner, `Reservation` → space). Getters/setters were added where
+the views or persistence need to read or set an attribute.
+
+---
+
+## 5. Extra classes (not in the class diagram)
+
+| Extra class | Layer | Why it was needed |
+|---|---|---|
+| `ParkingSystem` (+ `OutboxEntry` struct) | Model | Aggregate root / repository owning all entities; look-ups (by e-mail, RFID, plate, QR …); time-driven rules (`refresh()`: FR-30 no-show release, overdue fines, permit expiry, suspension/restoration); occupancy bookkeeping for gate entry/exit; notification delivery and the simulated SMS/e-mail outbox. |
+| `Clock` | Model support | Single source of "now" with a simulation offset, so grace periods, lock-outs and due dates can be demonstrated and tested. |
+| `ParkingRules` (namespace) | Model support | All business values agreed with the owner (fees, limits, fines, durations). |
+| `DomainError` | Model support | Exception for business-rule rejections (duplicate plate, zone full, …). |
+| `PasswordHasher` | Model support | SHA-256 so `User::passwordHash` never stores plain passwords; also signs QR tokens. |
+| `UniversityDirectory` (+ `DirectoryRecord`) | Model support | Simulated external university directory used by FR-02. |
+| `LoginAttemptTracker` | Model support | FR-04 failure counter and lock expiry (the `User` class has no attribute for it). |
+| `TextUtil` (namespace) | Model support | String helpers (plate normalisation, money format, e-mail check). |
+| `IDataStore`, `JsonDataStore` | Persistence | Persistence abstraction and JSON implementation. |
+| `SeedData` (+ `SeedAssets`) | Persistence | Creates the demo data on first run through the real domain operations. |
+| `ControllerContext` (+ `OpResult`) | Controller | Shared access to the model, saving, change notification, file import. |
+| `ApplicationController` | Controller | Front controller: owns model, store and feature controllers; start-up and periodic rules. |
+| `AuthController` | Controller | UC-01, FR-01…FR-06, session and role. |
+| `VehicleController` | Controller | UC-02/UC-03 (draft request + fee payment), vehicle profile. |
+| `ParkingController` | Controller | UC-04, map & navigation, UC-05 reservations. |
+| `EnforcementController` | Controller | Permit verification, UC-06 violations, alerts, UC-07 fines. |
+| `VisitorController` (+ `VisitorDetails`) | Controller | FR-31…FR-35, UC-08. |
+| `AdminController` | Controller | FR-13, FR-45, FR-46 administration, manual gate override. |
+| `ReportController` | Controller | FR-46 reports, UR-MG-01/02. |
+| `SimulationController` | Controller | Agreed in-app simulation of gates, sensors, clock and outbox. |
+| `MainWindow`, `LoginView`, `CampusUserView`, `AdminView`, `SecurityView`, `ManagerView` | View | One screen per role. |
+| `SimulatorWindow` | View | Simulated hardware / external systems. |
+| `RegisterVehicleDialog`, `PaymentDialog` | View | UC-02 and its `<<include>>` UC-03; fine payment (UC-07). |
+| `QrCodeWidget`, `QrPassDialog` | View | Renders real QR codes; display / print / save / share (FR-35). |
+| `ParkingMapWidget` | View | Campus map with zone availability and route line (FR-24). |
+| `ViewUtils`, `Theme`, `SampleAssets` | View | Conversions/table helpers, style sheet, sample evidence photo + license PDF for the demo data. |
+
+Third-party code (not written by the team): **nlohmann/json** (MIT) and the
+**Nayuki QR Code generator** (MIT) in `third_party/`; **GoogleTest** for the tests.
+
+---
+
+## 6. Deviations from the Phase 2 diagrams
+
+Rule agreed with the owner: *the class diagram wins over the sequence diagrams;
+only parameters a functional requirement strictly needs are added; every deviation is listed here.*
+
+### 6.1 Signatures and attributes
+
+| Class | Diagram | Code | Reason |
+|---|---|---|---|
+| `User` | `register(universityId, email, password)` | `registerAccount(...)` | `register` is a reserved C++ keyword. |
+| `User` | `submitVehicleRegistration(plate, model, color)` | `+ make, licenseDocRef` | FR-07 requires the make and the uploaded license. |
+| `User` | `payFine(fineId, method)` | kept + extra `payFines(fineIds, method)` | FR-42 / UC-07: pay one *or more* fines in one transaction. |
+| `User` | – | transient `loggedIn_` flag, `getPermit()`, `countActiveVehicles()` | Backs `login()`/`logout()`; helpers for FR-09 and the "one permit per user" rule. |
+| All | operations returning an entity | return `std::shared_ptr<T>` | Callers get the stored object itself (entity identity), not a copy. |
+| `Administrator`, `SecurityPersonnel` | no overrides shown | `getCategory()` and `isAuthorizedForZone()` overrides | They are abstract in `User`; without overrides the classes could not be instantiated. |
+| `Administrator` | `generateTemporaryVisitorPass(visitorId, from, to)` | `+ zoneId` | UC-08 step 3 (admin selects the zone); SD-06 also passes `zoneId`. |
+| `SecurityPersonnel` | `recordViolation(plate, type, description)` | `+ location, evidenceRef` | FR-38 (location + photographic evidence); SD-03 passes the evidence. |
+| `SecurityPersonnel` | `registerVisitorAtGate(name, plate, from, to)` | `+ visitorId, phone, hostDepartment, purpose` | FR-32 lists ID, phone and host department as mandatory. |
+| `VehicleRegistrationRequest` | `submit()`, `markApproved()` | `+ confirmFeePayment(method)`, `+ reject(reason)`, attribute `rejectionReason` | Messages of SD-02 and SD-04; the reason is shown to the owner. |
+| `Permit` | `revoke()`, `expire()` | `+ suspend()`, `activate()`, `renew(date)` | Permit suspension by overdue fines and restoration (UC-07, FR-42); reactivate / renew (FR-45); issuing a pending visitor request. |
+| `VisitorPermit` | – | associations to its `ParkingZone` and `Visitor` | UC-08 step 3 (permitted zone) and notifications. |
+| `Reservation` | `create()`, `cancel()`, `overlapsWith()` | `+ activate()`, `complete()`, `expire()` | Transitions of the "Reserve Parking Space" state diagram (parkingTimeStarts, releaseSpace, gracePeriodExpired). |
+| `ParkingSpace` | – | `+ refreshStatus()` | State diagram `entry / releaseSpot()`. |
+| `Fine` | `markPaid()`, `isPaid()` | `+ markOverdue()`, `markPaymentPending()`, `markPaymentFailed()`, `isOverdue()` | Transitions of the "Pay Parking Fine" state diagram. |
+| `Violation` | – | attribute `plateNumber` | SD-03 constructs the violation with the plate; UC-06 2a logs unregistered vehicles "against the plate number". |
+| `Report` | – | attribute `content` | The diagram has no attribute for the generated report body. |
+| `AccessLog` | `getEventsByPeriod(start, end)` | `static` | It queries the whole log, so it belongs to the class, not an instance. |
+| `GateBarrier` | `scanCredential()` | `+ scanExit()`, attribute `lastMessage` | FR-20 requires exit events; the message explains the gate decision. |
+| `PermitVerifier` | – | `+ resetFailedAttempts()`, `reportInvalidPermitUse()`, `getLastDenialReason()` | Consecutive-failure counting and FR-43 alerts for expired/revoked permits. |
+| `ParkingSensor` | – | `simulateVehiclePresence()`, `setOnline()` | Agreed in-app simulation of the sensor hardware. |
+| `PaymentGateway` | – | `setSimulatedOutcome()`, `chargedCount()` | Agreed simulation of the external gateway (success / decline / timeout paths). |
+| `Payment` | – | attribute `attempts`, `receiptText()`, `setGateway()` | SD-02 retry loop; receipts (UC-03 step 6, FR-42). |
+| `NavigationService` | – | static `landmarks()` | Starting points for routes and the map. |
+| `Visitor` | – | `visitorId` holds the national ID / passport number | FR-32 "identification details" without adding an attribute. |
+| `UniversityManager` | no password attribute | credentials kept by `ParkingSystem` | The class is not a `User`; agreed separate management sign-in. |
+
+### 6.2 Behaviour where diagrams disagreed (owner's decisions)
+
+| Topic | Diagrams | Implemented |
+|---|---|---|
+| Vehicle creation | UC-02 / activity diagram save the vehicle at submission; SD-04 creates it at approval | Created when the paid request is submitted (status *Pending Approval*); `markApproved()` flips it to *Approved* and returns it. An unpaid/abandoned request saves nothing (UC-02 4a). |
+| Permit cardinality | Class diagram: one `UniversityPermit` per `Vehicle`; FR-14/17: permit tied to the user's one RFID card | **One permit per user**, created at the first approval and shared by the user's later approved vehicles. |
+| SD-04 `Permit(permitId, allowedZones, expiryDate)` | abstract `Permit` with zones | `UniversityPermit(permitId, rfidCardId, expiryDate)`; zones come from the holder's category and the admin's access rules (FR-19). |
+| Unpaid vs overdue fines | FR-27/UC-05 text: overdue; UC-05 activity: unpaid | Only **overdue** fines restrict privileges; they suspend the permit and block reservations until paid. |
+| Unregistered plate | UC-06 2a logs it; SD-03 / activity diagram raise an alert, no fine | Logged with evidence + alert; no fine. |
+| Payment failure | UC-02 4a abort; state diagram PaymentFailed → retryPayment | The payment dialog allows retry; cancelling saves nothing. |
+| Visitor request at the gate | FR-31 request; `registerVisitorAtGate` returns `VisitorPermit` | Returns a *Pending* `VisitorPermit` (the request); the admin issues it (UC-08). |
+| Sequence-diagram names | e.g. `Visitor(visitorId, name, phone, purpose)`, `requestTempPass()`, `zone.reserveSpace()`, `sensor.readOccupancyStatus()` | Class-diagram names used: `Visitor(visitorId, fullName, phone)`, `submitRequest()`, `User::reserveSpace()`, `ParkingSensor::detectStatus()/sendReading()`. |
+| Use-case actor "IT System Admin" performs the manual gate override | `Administrator::performManualOverride()` | Done by the Administrator, as in the class diagram. |
+| Professors / TAs | FR-01 lists them; class diagram has Student/Faculty/Staff | They register as `Faculty` ("verified teaching staff", FR-25). |
+
+---
+
+## 7. Traceability (requirement → code → automated test)
+
+| FR | Main implementation | Test |
+|---|---|---|
+| FR-01 | `AuthController::registerAccount`, `User::registerAccount` | `AT01_…` |
+| FR-02 | `UniversityDirectory::verify`, `User::verifyIdentity` | `AT02_…` |
+| FR-03 | `User::login` | `AT03_…` |
+| FR-04 | `LoginAttemptTracker`, `AuthController::login` | `AT04_…` |
+| FR-05 | `User::logout`, `AuthController::logout` | `AT05_…` |
+| FR-06 | `AuthController::requestPasswordReset/resetPassword`, `User::resetPassword` | `AT06_…` |
+| FR-07 | `User::submitVehicleRegistration`, `VehicleController::startRegistration` | `AT07_…`, `UC02_DocumentType…` |
+| FR-08 | `ParkingSystem::findVehicleByPlate` check | `AT08_…` |
+| FR-09 | `ParkingRules::maxVehicles` check | `AT09_…` |
+| FR-10 | `ParkingRules::registrationFee` | `AT10_…` |
+| FR-11 | `VehicleRegistrationRequest::confirmFeePayment`, `Payment::process` | `AT11_…` |
+| FR-12 | `Payment::process` timeout query, `PaymentGateway::getResponse` | `AT12_…` |
+| FR-13 | `Administrator::approve/rejectVehicleRequest` | `AT13_…` |
+| FR-14 | `UniversityPermit::linkRFID` | `AT14_…` |
+| FR-15 | `Permit::generateQRCode` (signed, unique) | `AT15_…` |
+| FR-16 | `PermitVerifier::verifyByRFID/verifyByQR`, `SecurityPersonnel::scanPermit` | `AT16_…` |
+| FR-17 | same permit record for both methods | `AT17_…` |
+| FR-18 | `PermitVerifier::checkRestrictions`, `Permit::validateAccess` | `AT18_…` |
+| FR-19 | `ParkingZone::setAccessRules/isAccessibleBy`, `User::isAuthorizedForZone` | `AT19_…` |
+| FR-20 | `GateBarrier::scanCredential/scanExit`, `AccessLog::record` | `AT20_…` |
+| FR-21 | `ParkingSensor::sendReading`, `ParkingZone::getAvailableSpaces` | `AT21_…` |
+| FR-22 | `ParkingSystem::isZoneFeedDelayed` | `AT22_…` |
+| FR-23 | `User::viewZoneAvailability` | `AT23_…` |
+| FR-24 | `User::viewParkingMap/requestNavigation`, `NavigationService::getRoute`, `ParkingMapWidget` | `AT24_…` |
+| FR-25 | `Faculty::isAuthorizedForZone` + Zone B rules | `AT25_…` |
+| FR-26 … FR-29 | `User::reserveSpace`, `ParkingSpace::isAvailable`, `Reservation` | `AT26_…` … `AT29_…`, `UC05_…` |
+| FR-30 | `ParkingSystem::refresh`, `Reservation::isNoShow/expire` | `AT30_…` |
+| FR-31 | `Visitor::submitRequest`, `SecurityPersonnel::registerVisitorAtGate` | `AT31_…` |
+| FR-32 | `VisitorController::registerAndIssue` | `AT32_…` |
+| FR-33 | capacity check in `Administrator::generateTemporaryVisitorPass` | `AT33_…` |
+| FR-34 | `Permit::generateQRCode` with access period, `VisitorPermit::validateAccess` | `AT34_…` |
+| FR-35 | SMS to the visitor, `QrPassDialog`, `VisitorController::lookupPasses` | `AT35_…` |
+| FR-36 … FR-40 | `SecurityPersonnel::recordViolation`, `Violation::record/generateFine/notifyOwner` | `AT36_…` … `AT40_…` |
+| FR-41, FR-42 | `User::viewFines/payFines`, `ParkingSystem::syncPermitSuspension` | `AT41_…`, `AT42_…` |
+| FR-43 | `PermitVerifier::handleFailedAttempt/reportInvalidPermitUse`, `SecurityAlert::raise` | `AT43_…` |
+| FR-44 | escalation in `SecurityPersonnel::recordViolation` | `AT44_…` |
+| FR-45 | `Administrator::updateUserAuthorization/managePermit`, `AdminController::setVehicleBlacklisted` | `AT45_…` |
+| FR-46 | `Administrator::manageZone`, `Report::generate…`, `UniversityManager::viewReports/identifyPeakDemand` | `AT46_…` |
+
+Non-functional requirements in the prototype: passwords are stored as salted
+SHA-256 hashes and every protected operation checks the session and role
+(NFR-03, NFR-04); QR tokens carry a signature so altered codes are rejected.
+NFR-01/02 (response time) are met easily by the in-memory model; NFR-05
+(encrypted transport), NFR-06 (availability), NFR-08 (web browsers) and
+NFR-09 (daily backups) concern a deployed networked system and are outside a
+desktop prototype — the JSON data folder can simply be copied as a backup.

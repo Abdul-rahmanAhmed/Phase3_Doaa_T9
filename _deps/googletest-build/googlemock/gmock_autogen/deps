@@ -1,0 +1,4 @@
+gmock_autogen/timestamp: \
+	C:/Projects/Erkenly/_deps/googletest-src/googlemock/CMakeLists.txt \
+	C:/Projects/Erkenly/_deps/googletest-src/googlemock/src/gmock-all.cc \
+	C:/mingw64/bin/cmake.exe

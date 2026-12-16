@@ -1,0 +1,35 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "erkenly-debug",
+      "displayName": "Erkenly Debug (GCC 13 + Qt 6)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "F:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "F:/Qt/Tools/mingw1310_64/bin/c++.exe",
+        "CMAKE_PREFIX_PATH": "F:/Qt/6.10.0/mingw_64",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "ERKENLY_BUILD_GUI": "ON",
+        "ERKENLY_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "erkenly-debug",
+      "configurePreset": "erkenly-debug"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "erkenly-debug",
+      "configurePreset": "erkenly-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

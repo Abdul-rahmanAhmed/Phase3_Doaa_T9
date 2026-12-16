@@ -1,0 +1,68 @@
+2026-12-16 22:36:04,950 - aqt.helper - DEBUG - helper 26144 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:36:05,419 - aqt.helper - DEBUG - helper 26144 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:36:05,835 - aqt.helper - DEBUG - helper 26144 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:36:06,243 - aqt.helper - DEBUG - helper 26144 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:36:07,695 - aqt.helper - DEBUG - helper 26144 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:36:08,125 - aqt.main - ERROR - installer 26144 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+==============================Suggested follow-up:==============================
+* Check your internet connection
+* Consider modifying `requests.max_retries_to_retrieve_hash` in settings.ini
+* Consider modifying `mirrors.trusted_mirrors` in settings.ini (see https://aqtinstall.readthedocs.io/en/stable/configuration.html#configuration)
+* Please use 'aqt list-qt windows desktop' to show versions of Qt available.
+2026-12-16 22:37:56,556 - aqt.helper - DEBUG - helper 17368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:37:56,985 - aqt.helper - DEBUG - helper 17368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:37:58,108 - aqt.helper - DEBUG - helper 17368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:37:58,532 - aqt.helper - DEBUG - helper 17368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:37:59,490 - aqt.helper - DEBUG - helper 17368 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml.sha256
+2026-12-16 22:37:59,893 - aqt.main - ERROR - installer 17368 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+==============================Suggested follow-up:==============================
+* Check your internet connection
+* Consider modifying `requests.max_retries_to_retrieve_hash` in settings.ini
+* Consider modifying `mirrors.trusted_mirrors` in settings.ini (see https://aqtinstall.readthedocs.io/en/stable/configuration.html#configuration)
+* Please use 'aqt list-qt windows desktop' to show versions of Qt available.
+2026-12-16 22:38:40,047 - aqt.metadata - DEBUG - metadata 10656 Connection to 'https://download.qt.io' failed. Retrying with fallback 'https://mirrors.aliyun.com/qt/'.
+2026-12-16 22:38:41,949 - aqt.main - ERROR - installer 10656 Failed to retrieve file at https://mirrors.aliyun.com/qt/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121/Updates.xml
+Server response code: 404, reason: Not Found
+==============================Suggested follow-up:==============================
+* Please use 'aqt list-qt windows desktop' to show versions of Qt available.
+2026-12-16 22:39:08,014 - aqt.main - INFO - installer 22304 aqtinstall(aqt) v3.3.0 on Python 3.10.4 [CPython MSC v.1929 64 bit (AMD64)]
+2026-12-16 22:39:12,235 - aqt.archives - INFO - archives 22304 Found extension qtpdf
+2026-12-16 22:39:12,800 - aqt.helper - INFO - helper 36996 Downloading qtbase...
+2026-12-16 22:39:12,801 - aqt.installer - DEBUG - installer 36996 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201qtbase-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z
+2026-12-16 22:39:12,814 - aqt.helper - INFO - helper 12116 Downloading qtsvg...
+2026-12-16 22:39:12,814 - aqt.installer - DEBUG - installer 12116 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201qtsvg-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z
+2026-12-16 22:39:12,825 - aqt.helper - INFO - helper 10596 Downloading qtdeclarative...
+2026-12-16 22:39:12,825 - aqt.installer - DEBUG - installer 10596 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201qtdeclarative-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z
+2026-12-16 22:39:12,833 - aqt.helper - INFO - helper 19108 Downloading qttools...
+2026-12-16 22:39:12,833 - aqt.installer - DEBUG - installer 19108 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201qttools-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z
+2026-12-16 22:39:14,397 - aqt.installer - INFO - installer 12116 Finished installation of qtsvg-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z in 1.58590010
+2026-12-16 22:39:14,408 - aqt.helper - INFO - helper 12116 Downloading qttranslations...
+2026-12-16 22:39:14,408 - aqt.installer - DEBUG - installer 12116 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201qttranslations-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z
+2026-12-16 22:39:22,381 - aqt.installer - INFO - installer 12116 Finished installation of qttranslations-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z in 7.97599660
+2026-12-16 22:39:22,392 - aqt.helper - INFO - helper 12116 Downloading MinGW...
+2026-12-16 22:39:22,392 - aqt.installer - DEBUG - installer 12116 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201MinGW-w64-x86_64-13.1.0-release-posix-seh-msvcrt-rt_v11-rev1-runtime.7z
+2026-12-16 22:39:26,231 - aqt.installer - INFO - installer 12116 Finished installation of MinGW-w64-x86_64-13.1.0-release-posix-seh-msvcrt-rt_v11-rev1-runtime.7z in 3.84130640
+2026-12-16 22:39:26,243 - aqt.helper - INFO - helper 12116 Downloading d3dcompiler_47...
+2026-12-16 22:39:26,243 - aqt.installer - DEBUG - installer 12116 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201d3dcompiler_47-x64.7z
+2026-12-16 22:39:43,760 - aqt.installer - INFO - installer 12116 Finished installation of d3dcompiler_47-x64.7z in 17.51969290
+2026-12-16 22:39:44,101 - aqt.helper - INFO - helper 17200 Downloading opengl32sw...
+2026-12-16 22:39:44,102 - aqt.installer - DEBUG - installer 17200 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/qt6_6100/qt6_6100/qt.qt6.6100.win64_mingw/6.10.0-0-202510021201opengl32sw-64-mesa_11_2_2-signed_sha256.7z
+2026-12-16 22:40:27,882 - aqt.installer - INFO - installer 17200 Finished installation of opengl32sw-64-mesa_11_2_2-signed_sha256.7z in 43.78412340
+2026-12-16 22:40:53,276 - aqt.installer - INFO - installer 19108 Finished installation of qttools-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z in 100.44501950
+2026-12-16 22:43:40,736 - aqt.installer - INFO - installer 36996 Finished installation of qtbase-Windows-Windows_10_22H2-Mingw-Windows-Windows_10_22H2-X86_64.7z in 267.93811170
+2026-12-16 22:53:51,486 - aqt.installer - WARNING - installer 22304 Caught OSError, terminating installer workers
+2026-12-16 22:53:51,521 - aqt.main - ERROR - installer 22304 Insufficient disk space to complete installation.
+==============================Suggested follow-up:==============================
+* Check available disk space.
+* Check size requirements for installation.
+2026-12-16 22:56:25,137 - aqt.main - INFO - installer 14944 aqtinstall(aqt) v3.3.0 on Python 3.10.4 [CPython MSC v.1929 64 bit (AMD64)]
+2026-12-16 22:56:26,795 - aqt.helper - INFO - helper 27520 Downloading qt.tools.win64_mingw1310...
+2026-12-16 22:56:26,795 - aqt.installer - DEBUG - installer 27520 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/tools_mingw1310/qt.tools.win64_mingw1310/13.1.0-202407240918mingw1310.7z
+2026-12-16 23:05:53,158 - aqt.installer - WARNING - installer 14944 Caught ArchiveDownloadError, terminating installer workers
+2026-12-16 23:05:53,183 - aqt.main - ERROR - installer 14944 Download of 13.1.0-202407240918mingw1310.7z has error: [Errno 28] No space left on device
+2026-12-16 23:06:19,388 - aqt.main - INFO - installer 27408 aqtinstall(aqt) v3.3.0 on Python 3.10.4 [CPython MSC v.1929 64 bit (AMD64)]
+2026-12-16 23:06:20,676 - aqt.helper - INFO - helper 21664 Downloading qt.tools.win64_mingw1310...
+2026-12-16 23:06:20,677 - aqt.installer - DEBUG - installer 21664 Download URL: https://mirror.netcologne.de/qtproject/online/qtsdkrepository/windows_x86/desktop/tools_mingw1310/qt.tools.win64_mingw1310/13.1.0-202407240918mingw1310.7z
+2026-12-16 23:09:56,825 - aqt.installer - INFO - installer 21664 Finished installation of mingw1310.7z in 216.15156920
+2026-12-16 23:09:56,957 - aqt.main - INFO - installer 27408 Finished installation
+2026-12-16 23:09:56,958 - aqt.main - INFO - installer 27408 Time elapsed: 217.56990010 second

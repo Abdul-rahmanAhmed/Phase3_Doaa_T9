@@ -1,0 +1,404 @@
+[
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\support\\Clock.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\support\\Clock.cpp",
+  "file": "C:/Projects/Erkenly/src/model/support/Clock.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/support/Clock.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\support\\LoginAttemptTracker.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\support\\LoginAttemptTracker.cpp",
+  "file": "C:/Projects/Erkenly/src/model/support/LoginAttemptTracker.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/support/LoginAttemptTracker.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\support\\ParkingRules.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\support\\ParkingRules.cpp",
+  "file": "C:/Projects/Erkenly/src/model/support/ParkingRules.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/support/ParkingRules.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\support\\PasswordHasher.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\support\\PasswordHasher.cpp",
+  "file": "C:/Projects/Erkenly/src/model/support/PasswordHasher.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/support/PasswordHasher.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\support\\TextUtil.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\support\\TextUtil.cpp",
+  "file": "C:/Projects/Erkenly/src/model/support/TextUtil.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/support/TextUtil.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\support\\UniversityDirectory.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\support\\UniversityDirectory.cpp",
+  "file": "C:/Projects/Erkenly/src/model/support/UniversityDirectory.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/support/UniversityDirectory.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\AccessControl.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\AccessControl.cpp",
+  "file": "C:/Projects/Erkenly/src/model/AccessControl.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/AccessControl.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Administrator.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Administrator.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Administrator.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Administrator.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\CampusUsers.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\CampusUsers.cpp",
+  "file": "C:/Projects/Erkenly/src/model/CampusUsers.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/CampusUsers.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Enforcement.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Enforcement.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Enforcement.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Enforcement.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Notification.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Notification.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Notification.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Notification.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\ParkingInfrastructure.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\ParkingInfrastructure.cpp",
+  "file": "C:/Projects/Erkenly/src/model/ParkingInfrastructure.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/ParkingInfrastructure.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\ParkingSystem.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\ParkingSystem.cpp",
+  "file": "C:/Projects/Erkenly/src/model/ParkingSystem.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/ParkingSystem.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Permits.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Permits.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Permits.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Permits.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Report.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Report.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Report.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Report.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\SecurityPersonnel.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\SecurityPersonnel.cpp",
+  "file": "C:/Projects/Erkenly/src/model/SecurityPersonnel.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/SecurityPersonnel.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\UniversityManager.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\UniversityManager.cpp",
+  "file": "C:/Projects/Erkenly/src/model/UniversityManager.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/UniversityManager.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\User.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\User.cpp",
+  "file": "C:/Projects/Erkenly/src/model/User.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/User.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Vehicle.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Vehicle.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Vehicle.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Vehicle.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\VehicleRegistrationRequest.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\VehicleRegistrationRequest.cpp",
+  "file": "C:/Projects/Erkenly/src/model/VehicleRegistrationRequest.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/VehicleRegistrationRequest.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\model\\Visitor.cpp.obj -c C:\\Projects\\Erkenly\\src\\model\\Visitor.cpp",
+  "file": "C:/Projects/Erkenly/src/model/Visitor.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/model/Visitor.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\persistence\\JsonDataStore.cpp.obj -c C:\\Projects\\Erkenly\\src\\persistence\\JsonDataStore.cpp",
+  "file": "C:/Projects/Erkenly/src/persistence/JsonDataStore.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/persistence/JsonDataStore.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\persistence\\SeedData.cpp.obj -c C:\\Projects\\Erkenly\\src\\persistence\\SeedData.cpp",
+  "file": "C:/Projects/Erkenly/src/persistence/SeedData.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/persistence/SeedData.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\AdminController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\AdminController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/AdminController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/AdminController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\ApplicationController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\ApplicationController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/ApplicationController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/ApplicationController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\AuthController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\AuthController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/AuthController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/AuthController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\ControllerContext.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\ControllerContext.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/ControllerContext.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/ControllerContext.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\EnforcementController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\EnforcementController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/EnforcementController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/EnforcementController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\ParkingController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\ParkingController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/ParkingController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/ParkingController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\ReportController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\ReportController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/ReportController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/ReportController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\SimulationController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\SimulationController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/SimulationController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/SimulationController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\VehicleController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\VehicleController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/VehicleController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/VehicleController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_core.dir\\src\\controller\\VisitorController.cpp.obj -c C:\\Projects\\Erkenly\\src\\controller\\VisitorController.cpp",
+  "file": "C:/Projects/Erkenly/src/controller/VisitorController.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_core.dir/src/controller/VisitorController.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\Erkenly_autogen\\mocs_compilation.cpp.obj -c C:\\Projects\\Erkenly\\Erkenly_autogen\\mocs_compilation.cpp",
+  "file": "C:/Projects/Erkenly/Erkenly_autogen/mocs_compilation.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/Erkenly_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\main.cpp.obj -c C:\\Projects\\Erkenly\\src\\main.cpp",
+  "file": "C:/Projects/Erkenly/src/main.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/main.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\AdminView.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\AdminView.cpp",
+  "file": "C:/Projects/Erkenly/src/view/AdminView.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/AdminView.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\CampusUserView.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\CampusUserView.cpp",
+  "file": "C:/Projects/Erkenly/src/view/CampusUserView.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/CampusUserView.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\LoginView.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\LoginView.cpp",
+  "file": "C:/Projects/Erkenly/src/view/LoginView.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/LoginView.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\MainWindow.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\MainWindow.cpp",
+  "file": "C:/Projects/Erkenly/src/view/MainWindow.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/MainWindow.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\ManagerView.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\ManagerView.cpp",
+  "file": "C:/Projects/Erkenly/src/view/ManagerView.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/ManagerView.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\ParkingMapWidget.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\ParkingMapWidget.cpp",
+  "file": "C:/Projects/Erkenly/src/view/ParkingMapWidget.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/ParkingMapWidget.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\PaymentDialog.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\PaymentDialog.cpp",
+  "file": "C:/Projects/Erkenly/src/view/PaymentDialog.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/PaymentDialog.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\QrCodeWidget.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\QrCodeWidget.cpp",
+  "file": "C:/Projects/Erkenly/src/view/QrCodeWidget.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/QrCodeWidget.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\RegisterVehicleDialog.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\RegisterVehicleDialog.cpp",
+  "file": "C:/Projects/Erkenly/src/view/RegisterVehicleDialog.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/RegisterVehicleDialog.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\SampleAssets.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\SampleAssets.cpp",
+  "file": "C:/Projects/Erkenly/src/view/SampleAssets.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/SampleAssets.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\SecurityView.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\SecurityView.cpp",
+  "file": "C:/Projects/Erkenly/src/view/SecurityView.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/SecurityView.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\SimulatorWindow.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\SimulatorWindow.cpp",
+  "file": "C:/Projects/Erkenly/src/view/SimulatorWindow.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/SimulatorWindow.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\Theme.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\Theme.cpp",
+  "file": "C:/Projects/Erkenly/src/view/Theme.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/Theme.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\src\\view\\ViewUtils.cpp.obj -c C:\\Projects\\Erkenly\\src\\view\\ViewUtils.cpp",
+  "file": "C:/Projects/Erkenly/src/view/ViewUtils.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/src/view/ViewUtils.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:/Projects/Erkenly/Erkenly_autogen/include -IC:/Projects/Erkenly/src/view -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem F:/Qt/6.10.0/mingw_64/include/QtWidgets -isystem F:/Qt/6.10.0/mingw_64/include -isystem F:/Qt/6.10.0/mingw_64/include/QtCore -isystem F:/Qt/6.10.0/mingw_64/mkspecs/win32-g++ -isystem F:/Qt/6.10.0/mingw_64/include/QtGui -isystem F:/Qt/6.10.0/mingw_64/include/QtPrintSupport -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\Erkenly.dir\\third_party\\qrcodegen\\qrcodegen.cpp.obj -c C:\\Projects\\Erkenly\\third_party\\qrcodegen\\qrcodegen.cpp",
+  "file": "C:/Projects/Erkenly/third_party/qrcodegen/qrcodegen.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/Erkenly.dir/third_party/qrcodegen/qrcodegen.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\erkenly_tests_autogen\\mocs_compilation.cpp.obj -c C:\\Projects\\Erkenly\\erkenly_tests_autogen\\mocs_compilation.cpp",
+  "file": "C:/Projects/Erkenly/erkenly_tests_autogen/mocs_compilation.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/erkenly_tests_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\TestFixture.cpp.obj -c C:\\Projects\\Erkenly\\tests\\TestFixture.cpp",
+  "file": "C:/Projects/Erkenly/tests/TestFixture.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/TestFixture.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\AccountTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\AccountTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/AccountTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/AccountTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\VehicleAndPaymentTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\VehicleAndPaymentTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/VehicleAndPaymentTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/VehicleAndPaymentTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\AccessControlTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\AccessControlTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/AccessControlTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/AccessControlTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\ParkingTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\ParkingTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/ParkingTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/ParkingTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\EnforcementTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\EnforcementTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/EnforcementTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/EnforcementTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\VisitorAndAdminTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\VisitorAndAdminTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/VisitorAndAdminTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/VisitorAndAdminTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/erkenly_tests_autogen/include -IC:/Projects/Erkenly/tests -IC:/Projects/Erkenly/src -IC:/Projects/Erkenly/src/model -IC:/Projects/Erkenly/src/controller -IC:/Projects/Erkenly/third_party -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wextra -Wpedantic -o CMakeFiles\\erkenly_tests.dir\\tests\\PersistenceTests.cpp.obj -c C:\\Projects\\Erkenly\\tests\\PersistenceTests.cpp",
+  "file": "C:/Projects/Erkenly/tests/PersistenceTests.cpp",
+  "output": "C:/Projects/Erkenly/CMakeFiles/erkenly_tests.dir/tests/PersistenceTests.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googlemock/gmock_autogen/include -IC:/Projects/Erkenly/_deps/googletest-src/googlemock/include -IC:/Projects/Erkenly/_deps/googletest-src/googlemock -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googlemock\\CMakeFiles\\gmock.dir\\gmock_autogen\\mocs_compilation.cpp.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-build\\googlemock\\gmock_autogen\\mocs_compilation.cpp",
+  "file": "C:/Projects/Erkenly/_deps/googletest-build/googlemock/gmock_autogen/mocs_compilation.cpp",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/gmock_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googlemock/gmock_autogen/include -IC:/Projects/Erkenly/_deps/googletest-src/googlemock/include -IC:/Projects/Erkenly/_deps/googletest-src/googlemock -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googlemock\\CMakeFiles\\gmock.dir\\src\\gmock-all.cc.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-src\\googlemock\\src\\gmock-all.cc",
+  "file": "C:/Projects/Erkenly/_deps/googletest-src/googlemock/src/gmock-all.cc",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googlemock/gmock_main_autogen/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googlemock/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googlemock -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googlemock\\CMakeFiles\\gmock_main.dir\\gmock_main_autogen\\mocs_compilation.cpp.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-build\\googlemock\\gmock_main_autogen\\mocs_compilation.cpp",
+  "file": "C:/Projects/Erkenly/_deps/googletest-build/googlemock/gmock_main_autogen/mocs_compilation.cpp",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/gmock_main_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googlemock/gmock_main_autogen/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googlemock/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googlemock -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googlemock\\CMakeFiles\\gmock_main.dir\\src\\gmock_main.cc.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-src\\googlemock\\src\\gmock_main.cc",
+  "file": "C:/Projects/Erkenly/_deps/googletest-src/googlemock/src/gmock_main.cc",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googletest/gtest_autogen/include -IC:/Projects/Erkenly/_deps/googletest-src/googletest/include -IC:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googletest\\CMakeFiles\\gtest.dir\\gtest_autogen\\mocs_compilation.cpp.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-build\\googletest\\gtest_autogen\\mocs_compilation.cpp",
+  "file": "C:/Projects/Erkenly/_deps/googletest-build/googletest/gtest_autogen/mocs_compilation.cpp",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googletest/CMakeFiles/gtest.dir/gtest_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googletest/gtest_autogen/include -IC:/Projects/Erkenly/_deps/googletest-src/googletest/include -IC:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googletest\\CMakeFiles\\gtest.dir\\src\\gtest-all.cc.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-src\\googletest\\src\\gtest-all.cc",
+  "file": "C:/Projects/Erkenly/_deps/googletest-src/googletest/src/gtest-all.cc",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googletest/gtest_main_autogen/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googletest\\CMakeFiles\\gtest_main.dir\\gtest_main_autogen\\mocs_compilation.cpp.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-build\\googletest\\gtest_main_autogen\\mocs_compilation.cpp",
+  "file": "C:/Projects/Erkenly/_deps/googletest-build/googletest/gtest_main_autogen/mocs_compilation.cpp",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/gtest_main_autogen/mocs_compilation.cpp.obj"
+},
+{
+  "directory": "C:/Projects/Erkenly",
+  "command": "F:\\Qt\\Tools\\mingw1310_64\\bin\\c++.exe -IC:/Projects/Erkenly/_deps/googletest-build/googletest/gtest_main_autogen/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest/include -isystem C:/Projects/Erkenly/_deps/googletest-src/googletest -g -std=c++17 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=0 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wall -Wextra -Wpedantic -o _deps\\googletest-build\\googletest\\CMakeFiles\\gtest_main.dir\\src\\gtest_main.cc.obj -c C:\\Projects\\Erkenly\\_deps\\googletest-src\\googletest\\src\\gtest_main.cc",
+  "file": "C:/Projects/Erkenly/_deps/googletest-src/googletest/src/gtest_main.cc",
+  "output": "C:/Projects/Erkenly/_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.obj"
+}
+]

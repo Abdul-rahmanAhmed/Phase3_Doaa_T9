@@ -1,0 +1,5 @@
+if(EXISTS "C:/Projects/Erkenly/erkenly_tests_e3b0c442_tests.cmake")
+  include("C:/Projects/Erkenly/erkenly_tests_e3b0c442_tests.cmake")
+else()
+  add_test(erkenly_tests_NOT_BUILT erkenly_tests_NOT_BUILT)
+endif()

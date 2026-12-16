@@ -1,0 +1,9 @@
+gtest_autogen/timestamp: \
+	C:/Projects/Erkenly/_deps/googletest-src/googletest/CMakeLists.txt \
+	C:/Projects/Erkenly/_deps/googletest-src/googletest/cmake/internal_utils.cmake \
+	C:/Projects/Erkenly/_deps/googletest-src/googletest/src/gtest-all.cc \
+	C:/mingw64/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake \
+	C:/mingw64/share/cmake-4.4/Modules/FindPackageMessage.cmake \
+	C:/mingw64/share/cmake-4.4/Modules/FindPython/Support.cmake \
+	C:/mingw64/share/cmake-4.4/Modules/FindPython3.cmake \
+	C:/mingw64/bin/cmake.exe
