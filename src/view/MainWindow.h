@@ -13,6 +13,7 @@ class ApplicationController;
 class CampusUserView;
 class LoginView;
 class ManagerView;
+class MobileServer;
 class QLabel;
 class QPushButton;
 class QStackedWidget;
@@ -38,6 +39,8 @@ private:
     void scheduleRefresh();
     void logout();
     void openSimulator();
+    void openMobileConnection();
+    void updateMobileStatus();
     void resetDemoData();
     void openDataFolder();
     void tickClock();
@@ -51,6 +54,8 @@ private:
     SecurityView* security_ = nullptr;
     ManagerView* manager_ = nullptr;
     SimulatorWindow* simulator_ = nullptr;
+    MobileServer* mobileServer_ = nullptr;   // Wi-Fi server for the mobile app
+    QLabel* mobileStatus_ = nullptr;
     QLabel* userLabel_ = nullptr;
     QLabel* clockLabel_ = nullptr;
     QPushButton* logoutButton_ = nullptr;

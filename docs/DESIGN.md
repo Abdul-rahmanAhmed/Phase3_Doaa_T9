@@ -45,6 +45,56 @@ and requirement → code → test traceability.
 * **Persistence** (`src/persistence`) – `IDataStore` interface with the
   `JsonDataStore` implementation (one JSON file per entity type).
 
+### 1.1 Mobile app: the same MVC, split over the Wi-Fi
+The Android app (Section 3 of the README) adds a second set of views. The decision
+agreed with the project owner was **"the PC is the Wi-Fi server"**: the desktop app
+keeps the only copy of the data, and the phone is a thin client. No business rule is
+duplicated on the phone – every request ends in the same controllers and model.
+
+```
+   PHONE (Android, Qt Quick)                         PC (Erkenly desktop app)
+ +---------------------------+   HTTP + JSON   +--------------------------------------+
+ | View: QML screens         |    over Wi-Fi   | MobileServer (QTcpServer, port 8765)  |
+ |  CampusHome, SecurityHome,| ------------->  |   | ApiRequest            ^ ApiResponse |
+ |  PaymentPage, ...         |                 |   v                       |             |
+ | Controller: ApiClient     | <-------------  | ApiRouter: one session per paired     |
+ |  (QNetworkAccessManager)  |                 |  phone = its own AuthController,      |
+ +---------------------------+                 |  VehicleController, ParkingController,|
+                                               |  EnforcementController,               |
+                                               |  VisitorController                    |
+                                               |   | (same ControllerContext)          |
+                                               |   v                                   |
+                                               | Model: ParkingSystem + 28 classes     |
+                                               |   -> JsonDataStore -> data/*.json      |
+                                               +--------------------------------------+
+```
+
+* **Pairing.** The PC shows a 6-digit code; `POST /api/pair` with that code returns a
+  random 128-bit token that the phone sends with every request (`X-Erkenly-Token`).
+  A new code disconnects every phone. Unknown tokens get HTTP 401, which makes the
+  phone ask to pair again.
+* **Separate log-ins.** Each paired phone has its own controller set, so a student on
+  a phone and the administrator on the PC are logged in at the same time, each with
+  their own session and role checks (NFR-03, NFR-04). Every change is saved through
+  `ControllerContext::commit`, which also refreshes the desktop window.
+* **Roles.** Campus users, security officers and visitors (no log-in). Administrator
+  and management log-ins are refused on the phone (they use the desktop app).
+* **Files.** Vehicle licenses and violation photos are sent as base64 in the JSON
+  body (at most 8 MB on the phone, 12 MB per request on the PC), stored in a
+  temporary file and imported by the same controller code as on the desktop.
+  Evidence photos are only served for the logged-in user's own fines (FR-41).
+* `ApiRouter` is plain C++ (no Qt), so `tests/MobileApiTests.cpp` drives it directly.
+
+| Endpoint group | Calls (all JSON) | Controller used |
+|---|---|---|
+| Connection | `GET /api/ping`, `POST /api/pair`, `GET /api/meta` | – |
+| Accounts | `POST /api/login, /logout, /register, /verify, /resend, /reset/request, /reset/confirm`, `GET /api/me`, `GET /api/notifications`, `POST /api/notifications/read` | `AuthController` |
+| Vehicles | `GET /api/vehicles`, `POST /api/vehicles/start, /pay, /cancel, /update` | `VehicleController` |
+| Parking | `GET /api/zones, /spaces, /reservations`, `POST /api/navigate, /reservations, /reservations/cancel` | `ParkingController` |
+| Fines | `GET /api/fines, /evidence`, `POST /api/fines/pay` | `EnforcementController` |
+| Visitors | `POST /api/visitor/request, /visitor/passes` | `VisitorController` |
+| Security | `POST /api/security/scan, /violation, /visitor, /alerts/ack`, `GET /api/security/lookup, /alerts` | `EnforcementController`, `VisitorController` |
+
 ### How the domain reaches system-wide data
 Several class-diagram operations need system-wide look-ups but have no parameter
 for them (e.g. `User::viewParkingMap()`, `Administrator::approveVehicleRequest(requestId)`,
@@ -135,6 +185,12 @@ the views or persistence need to read or set an attribute.
 | `QrCodeWidget`, `QrPassDialog` | View | Renders real QR codes; display / print / save / share (FR-35). |
 | `ParkingMapWidget` | View | Campus map with zone availability and route line (FR-24). |
 | `ViewUtils`, `Theme`, `SampleAssets` | View | Conversions/table helpers, style sheet, sample evidence photo + license PDF for the demo data. |
+| `ApiRouter` (+ `ApiRequest`, `ApiResponse`) | Controller | Mobile app: turns a phone request into calls on a per-phone set of the controllers above; pairing code, tokens, role checks (Section 1.1). |
+| `MobileServer` | Network (PC) | Minimal HTTP/1.1 server (Qt Network) on port 8765 that passes requests to `ApiRouter`; lists the PC's Wi-Fi addresses. |
+| `MobileConnectionDialog` | View (PC) | Turns the phone connection on/off, shows the PC address, pairing code, paired phones and recent requests. |
+| `ApiClient` | Controller (phone) | Sends the phone's requests to the PC, remembers the PC address and token, reads files picked on the phone for upload. |
+| `QrImageProvider` | View (phone) | Draws QR codes (`image://qr/...`) for the permit and visitor passes. |
+| QML screens (`src/mobile/qml`) | View (phone) | `Main`, `ConnectPage`, `LoginPage`, `RegisterPage`, `VerifyPage`, `ResetPage`, `CampusHome` (+ `PermitTab`, `ParkingTab`, `ReserveTab`, `FinesTab`, `MoreTab`), `PaymentPage`, `VehiclesPage`, `RegisterVehiclePage`, `NotificationsPage`, `QrPage`, `VisitorPage`, `SecurityHome` (+ `VerifyTab`, `ViolationTab`, `GateVisitorTab`, `AlertsTab`) and small building blocks (`AppPage`, `TabPage`, `Card`, `Banner`, `StatusChip`, `DateTimeField`, `CampusMap`, `VisitorFields`, `KeepFocusVisible`, `SectionTitle`, `Hint`, `Style`). |
 
 Third-party code (not written by the team): **nlohmann/json** (MIT) and the
 **Nayuki QR Code generator** (MIT) in `third_party/`; **GoogleTest** for the tests.

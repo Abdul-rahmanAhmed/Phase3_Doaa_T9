@@ -5,6 +5,8 @@
 #include "CampusUserView.h"
 #include "LoginView.h"
 #include "ManagerView.h"
+#include "MobileConnectionDialog.h"
+#include "MobileServer.h"
 #include "SampleAssets.h"
 #include "SecurityView.h"
 #include "SimulatorWindow.h"
@@ -20,6 +22,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QScreen>
+#include <QSettings>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QTimer>
@@ -55,8 +58,15 @@ MainWindow::MainWindow(ApplicationController& app, const QString& dataDirectory,
     setCentralWidget(central);
 
     simulator_ = new SimulatorWindow(app_, this);
+    mobileServer_ = new MobileServer(app_.api(), this);
     buildMenus();
     statusBar()->showMessage(tr("Data folder: %1").arg(dataDirectory_));
+    mobileStatus_ = new QLabel(this);
+    statusBar()->addPermanentWidget(mobileStatus_);
+    connect(mobileServer_, &MobileServer::runningChanged, this, &MainWindow::updateMobileStatus);
+    connect(mobileServer_, &MobileServer::requestHandled, this, &MainWindow::updateMobileStatus);
+    if (QSettings().value("mobile/enabled", false).toBool()) mobileServer_->start();   // was on last time
+    updateMobileStatus();
 
     connect(login_, &LoginView::authenticated, this, &MainWindow::showPageForRole);
     app_.setChangeListener([this] { scheduleRefresh(); });
@@ -88,6 +98,7 @@ void MainWindow::buildMenus() {
     file->addAction(tr("Quit"), qApp, &QApplication::quit);
     auto* tools = menuBar()->addMenu(tr("&Tools"));
     tools->addAction(tr("Hardware && external systems simulator"), this, &MainWindow::openSimulator);
+    tools->addAction(tr("Mobile app connection (Wi-Fi)..."), this, &MainWindow::openMobileConnection);
     auto* help = menuBar()->addMenu(tr("&Help"));
     help->addAction(tr("About Erkenly"), this, [this] {
         QMessageBox::about(this, tr("About Erkenly"),
@@ -112,6 +123,9 @@ QWidget* MainWindow::buildHeader() {
     clockLabel_ = new QLabel(header);
     auto* simulatorButton = new QPushButton(tr("Simulator"), header);
     simulatorButton->setStyleSheet("QPushButton{background:#1d6fa5;} QPushButton:hover{background:#2a86c4;}");
+    auto* mobileButton = new QPushButton(tr("Mobile"), header);
+    mobileButton->setToolTip(tr("Let the Erkenly mobile app connect over Wi-Fi"));
+    mobileButton->setStyleSheet("QPushButton{background:#1d6fa5;} QPushButton:hover{background:#2a86c4;}");
     logoutButton_ = new QPushButton(tr("Log out"), header);
     logoutButton_->setStyleSheet("QPushButton{background:#b42318;} QPushButton:hover{background:#d03b2f;}");
     layout->addWidget(title);
@@ -121,9 +135,11 @@ QWidget* MainWindow::buildHeader() {
     layout->addSpacing(16);
     layout->addWidget(clockLabel_);
     layout->addSpacing(16);
+    layout->addWidget(mobileButton);
     layout->addWidget(simulatorButton);
     layout->addWidget(logoutButton_);
     connect(simulatorButton, &QPushButton::clicked, this, &MainWindow::openSimulator);
+    connect(mobileButton, &QPushButton::clicked, this, &MainWindow::openMobileConnection);
     connect(logoutButton_, &QPushButton::clicked, this, &MainWindow::logout);
     return header;
 }
@@ -190,12 +206,31 @@ void MainWindow::openSimulator() {
     simulator_->activateWindow();
 }
 
+void MainWindow::openMobileConnection() {
+    MobileConnectionDialog dialog(*mobileServer_, app_.api(), this);
+    dialog.exec();
+    updateMobileStatus();
+}
+
+void MainWindow::updateMobileStatus() {
+    if (!mobileServer_->isRunning()) {
+        mobileStatus_->setText(tr("Mobile app: off"));
+        return;
+    }
+    const QStringList addresses = mobileServer_->addresses();
+    mobileStatus_->setText(tr("Mobile app: on  %1  code %2  (%3 paired)")
+                               .arg(addresses.isEmpty() ? QString() : addresses.first(),
+                                    qs(app_.api().pairingCode()))
+                               .arg(app_.api().pairedDevices()));
+}
+
 void MainWindow::resetDemoData() {
     if (QMessageBox::question(this, tr("Reset demo data"),
                               tr("Replace ALL saved data with fresh demo data? This cannot be undone.")) != QMessageBox::Yes)
         return;
-    app_.resetToDemoData(SampleAssets::create(dataDirectory_));
+    app_.resetToDemoData(SampleAssets::create(dataDirectory_));   // also disconnects paired phones
     showPageForRole();
+    updateMobileStatus();
     statusBar()->showMessage(tr("Demo data restored."), 4000);
 }
 
