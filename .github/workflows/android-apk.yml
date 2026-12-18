@@ -39,6 +39,17 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
 
+      # Gradle downloads the Android build tools from Maven Central, which sometimes
+      # answers "429 Too Many Requests"; keeping them between runs avoids most downloads.
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-qt${{ env.QT_VERSION }}-${{ hashFiles('.github/workflows/android-apk.yml') }}
+          restore-keys: gradle-qt${{ env.QT_VERSION }}-
+
       - name: Configure
         run: |
           sudo apt-get install -y ninja-build > /dev/null
@@ -52,7 +63,14 @@ jobs:
             -DANDROID_NDK_ROOT="$ANDROID_NDK_ROOT"
 
       - name: Build APK
-        run: cmake --build build-android --target apk
+        run: |
+          # Retry when a download server is temporarily busy (e.g. HTTP 429).
+          for attempt in 1 2 3; do
+            cmake --build build-android --target apk && exit 0
+            echo "Build attempt $attempt failed - waiting before retrying"
+            sleep $((attempt * 60))
+          done
+          exit 1
 
       - name: Collect APK
         run: |
