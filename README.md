@@ -143,6 +143,19 @@ The phone remembers the PC. **New pairing code** in the PC window disconnects al
 phones (they have to pair again). The connection setting is remembered, so the server
 starts by itself the next time the desktop app opens.
 
+### Getting the Android app (APK) without building it
+GitHub builds the APK automatically whenever the code changes
+(`.github/workflows/android-apk.yml`):
+1. Open the repository on GitHub → **Actions** tab → **Android APK**.
+2. Click the newest run with a green tick, scroll down to **Artifacts** and download
+   **erkenly-android-apk** (you must be signed in to GitHub). It is a ZIP containing `Erkenly.apk`.
+3. Copy `Erkenly.apk` to the phone and open it; allow *Install unknown apps* when asked.
+   Android may warn that the app is from an unknown developer – it is the debug-signed
+   demo build, choose to install anyway.
+
+Downloaded files are kept by GitHub for 90 days; a new run can be started any time with
+**Run workflow** on the same page.
+
 ### Building the Android app from the command line (no Qt Creator)
 One-time setup on Windows (paths match an installation in `F:\Qt`; adapt them if yours differ):
 
