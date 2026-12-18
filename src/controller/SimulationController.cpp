@@ -8,6 +8,7 @@
 #include "Permit.h"
 #include "User.h"
 #include "support/Clock.h"
+#include "support/TextUtil.h"
 
 SimulationController::SimulationController(ControllerContext& context) : context_(context) {}
 
@@ -17,6 +18,7 @@ OpResult SimulationController::scanEntry(const std::string& gateId, const std::s
                                          const std::string& method) {
     const auto gate = context_.system().findGate(gateId);
     if (!gate) return OpResult::failure("Select a gate.");
+    if (TextUtil::trim(credential).empty()) return OpResult::failure("Scan or enter a credential first.");
     const bool granted = gate->scanCredential(credential, method);
     context_.commit();
     return {granted, gate->getLastMessage()};
@@ -26,6 +28,7 @@ OpResult SimulationController::scanExit(const std::string& gateId, const std::st
                                         const std::string& method) {
     const auto gate = context_.system().findGate(gateId);
     if (!gate) return OpResult::failure("Select a gate.");
+    if (TextUtil::trim(credential).empty()) return OpResult::failure("Scan or enter a credential first.");
     const bool recorded = gate->scanExit(credential, method);
     context_.commit();
     return {recorded, gate->getLastMessage()};

@@ -12,6 +12,8 @@
 #include <QStyle>
 #include <QVBoxLayout>
 
+#include <algorithm>
+
 using Outcome = PaymentGateway::SimulatedOutcome;
 using namespace ViewUtils;
 
@@ -64,6 +66,8 @@ PaymentDialog::PaymentDialog(const QString& title, const QString& breakdown, Pay
     receipt_->setStyleSheet("QPlainTextEdit{font-family:monospace;}");
     layout->addWidget(receipt_);
 
+    layout->addStretch(1);   // keep the form compact; spare height goes below it
+
     auto* buttons = new QHBoxLayout();
     payButton_ = new QPushButton(tr("Pay now"), this);
     closeButton_ = new QPushButton(tr("Cancel"), this);
@@ -87,15 +91,18 @@ void PaymentDialog::payNow() {
         setBanner(status_, true, tr("Payment approved."));
         receipt_->setPlainText(qs(result.message));
         receipt_->setVisible(true);
-        payButton_->setEnabled(false);
+        payButton_->hide();   // nothing left to pay: only "Done" remains
         method_->setEnabled(false);
         outcome_->setEnabled(false);
         closeButton_->setText(tr("Done"));
         closeButton_->setProperty("secondary", false);
         closeButton_->style()->unpolish(closeButton_);
         closeButton_->style()->polish(closeButton_);
+        closeButton_->setDefault(true);
     } else {
         setBanner(status_, false, qs(result.message));
         payButton_->setText(tr("Retry payment"));
     }
+    // Grow (never shrink) so the banner / receipt never overlap the buttons.
+    resize(width(), std::max(height(), sizeHint().height()));
 }

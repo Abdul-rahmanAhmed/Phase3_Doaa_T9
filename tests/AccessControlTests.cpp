@@ -4,6 +4,7 @@
 #include "AccessLog.h"
 #include "Administrator.h"
 #include "GateBarrier.h"
+#include "PermitVerifier.h"
 #include "ParkingZone.h"
 #include "SecurityAlert.h"
 #include "SecurityPersonnel.h"
@@ -114,6 +115,16 @@ TEST_F(ErkenlyTest, AT43_SecurityAlertsForFailedVerification) {
     // Alerts reach the security officers.
     const auto officer = app->system().securityPersonnel().front();
     EXPECT_EQ(officer->getAlerts().back()->getAlertType(), SecurityAlert::kInvalidPermitUse);
+}
+
+// An empty credential is refused without logging a denial or counting a failed attempt.
+TEST_F(ErkenlyTest, EmptyCredentialIsNotScanned) {
+    const auto logs = sys().accessLogs().size();
+    const int failed = sys().findGate("G-C1")->getVerifier().getFailedAttempts();
+    EXPECT_FALSE(app->simulation().scanEntry("G-C1", "   ", "RFID").ok);
+    EXPECT_FALSE(app->simulation().scanExit("G-C1", "", "QR").ok);
+    EXPECT_EQ(sys().accessLogs().size(), logs);
+    EXPECT_EQ(sys().findGate("G-C1")->getVerifier().getFailedAttempts(), failed);
 }
 
 // A forged or altered QR code is rejected by its signature.

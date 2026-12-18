@@ -14,6 +14,7 @@
 #include "support/Clock.h"
 
 class QDateTimeEdit;
+class QPixmap;
 class QTableWidget;
 class QWidget;
 class QLabel;
@@ -38,6 +39,16 @@ void fillRow(QTableWidget* table, int row, const QStringList& values);
 QString selectedText(const QTableWidget* table, int column = 0);
 void reselect(QTableWidget* table, const QString& key, int column = 0);
 QStringList selectedKeys(const QTableWidget* table, int column = 0);
+
+// Long cell texts wrap and the rows grow to fit them (instead of being cut off).
+void wrapText(QTableWidget* table);
+
+// Wraps a tab page in a frameless scroll area, so a small or scaled screen
+// scrolls the page instead of forcing the whole window to be taller.
+QWidget* scrollablePage(QWidget* page);
+
+// Shows `photo` scaled to the space really available inside `label`.
+void fitPixmap(QLabel* label, const QPixmap& photo);
 
 // Status colouring (green = good, amber = waiting, red = problem).
 QColor statusColor(const QString& status);

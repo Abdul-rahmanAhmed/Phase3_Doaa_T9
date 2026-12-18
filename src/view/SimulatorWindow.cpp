@@ -44,10 +44,10 @@ SimulatorWindow::SimulatorWindow(ApplicationController& app, QWidget* parent) : 
                        this);
     layout->addWidget(intro);
     auto* tabs = new QTabWidget(this);
-    tabs->addTab(buildGateTab(), tr("Gate scanner"));
-    tabs->addTab(buildSensorTab(), tr("Parking sensors"));
-    tabs->addTab(buildClockTab(), tr("Clock"));
-    tabs->addTab(buildOutboxTab(), tr("SMS / e-mail outbox"));
+    tabs->addTab(scrollablePage(buildGateTab()), tr("Gate scanner"));
+    tabs->addTab(scrollablePage(buildSensorTab()), tr("Parking sensors"));
+    tabs->addTab(scrollablePage(buildClockTab()), tr("Clock"));
+    tabs->addTab(scrollablePage(buildOutboxTab()), tr("SMS / e-mail outbox"));
     layout->addWidget(tabs);
     resize(1000, 680);
 }
@@ -278,6 +278,7 @@ QWidget* SimulatorWindow::buildOutboxTab() {
                               "verification and password-reset codes."),
                            page));
     outbox_ = makeTable({tr("Sent"), tr("Channel"), tr("Recipient"), tr("Contact"), tr("Message")}, page);
+    wrapText(outbox_);
     layout->addWidget(outbox_, 1);
     return page;
 }

@@ -19,11 +19,14 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QScreen>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QTimer>
 #include <QUrl>
 #include <QVBoxLayout>
+
+#include <algorithm>
 
 using namespace ViewUtils;
 
@@ -63,7 +66,18 @@ MainWindow::MainWindow(ApplicationController& app, const QString& dataDirectory,
     timer->start(1000);
 
     showPageForRole();
-    resize(1280, 820);
+    fitToScreen();
+}
+
+void MainWindow::fitToScreen() {
+    // 1280 x 820 preferred, but never larger than the usable screen area
+    // (laptops with 125-150 % display scaling have only ~700-820 points of height).
+    const QRect available = screen()->availableGeometry();
+    const int frame = 40;   // room for the Windows title bar
+    const QSize size(std::min(1280, available.width() - 24), std::min(820, available.height() - frame));
+    resize(size);
+    move(available.x() + (available.width() - size.width()) / 2,
+         available.y() + std::max(0, (available.height() - size.height() - frame) / 2));
 }
 
 void MainWindow::buildMenus() {

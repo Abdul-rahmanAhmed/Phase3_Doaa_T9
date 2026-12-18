@@ -50,10 +50,10 @@ QLabel* hint(const QString& text, QWidget* parent) {
 SecurityView::SecurityView(ApplicationController& app, QWidget* parent) : QWidget(parent), app_(app) {
     auto* layout = new QVBoxLayout(this);
     tabs_ = new QTabWidget(this);
-    tabs_->addTab(buildVerifyTab(), tr("Verify Permit"));
-    tabs_->addTab(buildViolationTab(), tr("Log Violation"));
-    tabs_->addTab(buildVisitorTab(), tr("Visitor at Gate"));
-    tabs_->addTab(buildAlertsTab(), tr("Security Alerts"));
+    tabs_->addTab(scrollablePage(buildVerifyTab()), tr("Verify Permit"));
+    tabs_->addTab(scrollablePage(buildViolationTab()), tr("Log Violation"));
+    tabs_->addTab(scrollablePage(buildVisitorTab()), tr("Visitor at Gate"));
+    tabs_->addTab(scrollablePage(buildAlertsTab()), tr("Security Alerts"));
     layout->addWidget(tabs_);
 }
 
@@ -237,7 +237,7 @@ void SecurityView::chooseEvidence() {
     if (photo.isNull())
         evidencePreview_->setText(QFileInfo(path).fileName());
     else
-        evidencePreview_->setPixmap(photo.scaled(360, 200, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        fitPixmap(evidencePreview_, photo);
 }
 
 void SecurityView::submitViolation() {
@@ -306,6 +306,7 @@ QWidget* SecurityView::buildAlertsTab() {
                               "blacklisted or repeat offenders and unregistered vehicles (FR-43, FR-44)."),
                            page));
     alerts_ = makeTable({tr("Alert"), tr("Type"), tr("Raised"), tr("Status"), tr("Description")}, page);
+    wrapText(alerts_);
     layout->addWidget(alerts_, 1);
     auto* ack = new QPushButton(tr("Acknowledge selected alert"), page);
     layout->addWidget(ack, 0, Qt::AlignLeft);

@@ -8,6 +8,8 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QMessageBox>
+#include <QPixmap>
+#include <QScrollArea>
 #include <QSet>
 #include <QTableWidget>
 
@@ -79,6 +81,26 @@ void reselect(QTableWidget* table, const QString& key, int column) {
             return;
         }
     }
+}
+
+void wrapText(QTableWidget* table) {
+    table->setWordWrap(true);
+    table->setTextElideMode(Qt::ElideNone);
+    table->verticalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+}
+
+QWidget* scrollablePage(QWidget* page) {
+    auto* area = new QScrollArea;
+    area->setWidget(page);
+    area->setWidgetResizable(true);
+    area->setFrameShape(QFrame::NoFrame);
+    area->setObjectName("pageScroll");
+    return area;
+}
+
+void fitPixmap(QLabel* label, const QPixmap& photo) {
+    const QSize space = label->contentsRect().size().boundedTo(QSize(480, 340)) - QSize(2, 2);
+    label->setPixmap(photo.scaled(space, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 }
 
 QColor statusColor(const QString& status) {

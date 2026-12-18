@@ -61,13 +61,13 @@ QLabel* hint(const QString& text, QWidget* parent) {
 CampusUserView::CampusUserView(ApplicationController& app, QWidget* parent) : QWidget(parent), app_(app) {
     auto* layout = new QVBoxLayout(this);
     tabs_ = new QTabWidget(this);
-    tabs_->addTab(buildPermitTab(), tr("My Permit"));
-    tabs_->addTab(buildVehiclesTab(), tr("My Vehicles"));
-    tabs_->addTab(buildAvailabilityTab(), tr("Parking Availability"));
-    tabs_->addTab(buildMapTab(), tr("Map && Navigation"));
-    tabs_->addTab(buildReservationsTab(), tr("Reservations"));
-    tabs_->addTab(buildFinesTab(), tr("Fines && Violations"));
-    tabs_->addTab(buildNotificationsTab(), tr("Notifications"));
+    tabs_->addTab(scrollablePage(buildPermitTab()), tr("My Permit"));
+    tabs_->addTab(scrollablePage(buildVehiclesTab()), tr("My Vehicles"));
+    tabs_->addTab(scrollablePage(buildAvailabilityTab()), tr("Parking Availability"));
+    tabs_->addTab(scrollablePage(buildMapTab()), tr("Map && Navigation"));
+    tabs_->addTab(scrollablePage(buildReservationsTab()), tr("Reservations"));
+    tabs_->addTab(scrollablePage(buildFinesTab()), tr("Fines && Violations"));
+    tabs_->addTab(scrollablePage(buildNotificationsTab()), tr("Notifications"));
     layout->addWidget(tabs_);
 }
 
@@ -580,7 +580,7 @@ void CampusUserView::showFineDetails() {
         evidence_->setPixmap({});
         evidence_->setText(tr("Evidence file: %1").arg(QFileInfo(path).fileName()));
     } else {
-        evidence_->setPixmap(photo.scaled(evidence_->size().boundedTo(QSize(420, 300)), Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        fitPixmap(evidence_, photo);
     }
     fineDescription_->setText(tr("<b>%1</b> - %2<br>%3<br>Evidence: %4")
                                   .arg(qs(violation->getViolationId()), qs(violation->getViolationType()),
@@ -622,7 +622,7 @@ QWidget* CampusUserView::buildNotificationsTab() {
     auto* layout = new QVBoxLayout(page);
     layout->addWidget(pageTitle(tr("Notifications"), page));
     notifications_ = makeTable({tr("Sent"), tr("Channel"), tr("Read"), tr("Message")}, page);
-    notifications_->setWordWrap(true);
+    wrapText(notifications_);
     layout->addWidget(notifications_, 1);
     auto* markRead = new QPushButton(tr("Mark all as read"), page);
     layout->addWidget(markRead, 0, Qt::AlignLeft);
