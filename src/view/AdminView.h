@@ -62,6 +62,7 @@ private:
     QLineEdit* zoneName_ = nullptr;
     QSpinBox* zoneCapacity_ = nullptr;
     QCheckBox* zoneReservations_ = nullptr;
+    QWidget* zoneEditor_ = nullptr;
     QList<QCheckBox*> zoneCategories_;
     QLineEdit* newZoneId_ = nullptr;
     QLineEdit* newZoneName_ = nullptr;

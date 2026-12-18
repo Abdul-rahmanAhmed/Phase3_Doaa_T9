@@ -44,10 +44,10 @@ LoginView::LoginView(ApplicationController& app, QWidget* parent) : QWidget(pare
     layout->addWidget(buildBrandPanel(), 2);
 
     tabs_ = new QTabWidget(this);
-    tabs_->addTab(buildLoginTab(), tr("Log in"));
-    tabs_->addTab(buildRegisterTab(), tr("Create account"));
-    tabs_->addTab(buildManagerTab(), tr("University management"));
-    tabs_->addTab(buildVisitorTab(), tr("Visitors"));
+    tabs_->addTab(scrollablePage(buildLoginTab()), tr("Log in"));
+    tabs_->addTab(scrollablePage(buildRegisterTab()), tr("Create account"));
+    tabs_->addTab(scrollablePage(buildManagerTab()), tr("University management"));
+    tabs_->addTab(scrollablePage(buildVisitorTab()), tr("Visitors"));
     layout->addWidget(tabs_, 3);
 }
 

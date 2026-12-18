@@ -11,7 +11,7 @@ application with a Qt 6 graphical interface**, structured as **Model–View–Co
 |---|---|
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Refined design: MVC layers, SOLID, the 28 class-diagram classes, **every extra class**, every deviation from the diagrams, decisions agreed with the project owner, requirement traceability |
 | [`docs/MANUAL_TESTS.md`](docs/MANUAL_TESTS.md) | Manual test script for every acceptance test AT-01 … AT-46 |
-| `tests/` | 52 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) |
+| `tests/` | 53 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) |
 | `docs/screenshots/` | Screenshots of the main screens |
 
 ---
@@ -92,7 +92,7 @@ sudo apt install build-essential cmake qt6-base-dev libgl1-mesa-dev libgtest-dev
 ```bash
 ctest --test-dir build --output-on-failure
 ```
-(or run `build/erkenly_tests` directly). Expected result: `100% tests passed, 0 tests failed out of 52`.
+(or run `build/erkenly_tests` directly). Expected result: `100% tests passed, 0 tests failed out of 53`.
 
 ### Data
 On first start the application creates a `data` folder next to the executable

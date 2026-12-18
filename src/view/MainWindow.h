@@ -33,6 +33,7 @@ public slots:
 
 private:
     void buildMenus();
+    void fitToScreen();
     QWidget* buildHeader();
     void scheduleRefresh();
     void logout();

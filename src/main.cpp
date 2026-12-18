@@ -17,7 +17,6 @@
 #include <QCommandLineParser>
 #include <QDir>
 #include <QMessageBox>
-#include <QStyleFactory>
 
 #include <memory>
 
@@ -26,8 +25,7 @@ int main(int argc, char* argv[]) {
     QApplication::setApplicationName("Erkenly");
     QApplication::setApplicationVersion("1.0.0");
     QApplication::setOrganizationName("FCAI Cairo University - Team T9");
-    application.setStyle(QStyleFactory::create("Fusion"));
-    application.setStyleSheet(Theme::styleSheet());
+    Theme::apply(application);   // own light colour scheme, also in Windows dark mode
 
     QCommandLineParser parser;
     parser.setApplicationDescription("Erkenly - Smart Campus Parking & Permit Management System");

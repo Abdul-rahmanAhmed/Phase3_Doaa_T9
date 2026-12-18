@@ -82,14 +82,14 @@ std::vector<std::string> checkedCategories(const QList<QCheckBox*>& boxes) {
 AdminView::AdminView(ApplicationController& app, QWidget* parent) : QWidget(parent), app_(app) {
     auto* layout = new QVBoxLayout(this);
     tabs_ = new QTabWidget(this);
-    tabs_->addTab(buildRequestsTab(), tr("Vehicle Requests"));
-    tabs_->addTab(buildUsersTab(), tr("Users"));
-    tabs_->addTab(buildVehiclesTab(), tr("Vehicles && Permits"));
-    tabs_->addTab(buildZonesTab(), tr("Zones && Rules"));
-    tabs_->addTab(buildVisitorsTab(), tr("Visitors"));
-    tabs_->addTab(buildEnforcementTab(), tr("Violations && Alerts"));
-    tabs_->addTab(buildGatesTab(), tr("Gates && Access Log"));
-    tabs_->addTab(buildReportsTab(), tr("Reports"));
+    tabs_->addTab(scrollablePage(buildRequestsTab()), tr("Vehicle Requests"));
+    tabs_->addTab(scrollablePage(buildUsersTab()), tr("Users"));
+    tabs_->addTab(scrollablePage(buildVehiclesTab()), tr("Vehicles && Permits"));
+    tabs_->addTab(scrollablePage(buildZonesTab()), tr("Zones && Rules"));
+    tabs_->addTab(scrollablePage(buildVisitorsTab()), tr("Visitors"));
+    tabs_->addTab(scrollablePage(buildEnforcementTab()), tr("Violations && Alerts"));
+    tabs_->addTab(scrollablePage(buildGatesTab()), tr("Gates && Access Log"));
+    tabs_->addTab(scrollablePage(buildReportsTab()), tr("Reports"));
     layout->addWidget(tabs_);
 }
 
@@ -338,8 +338,11 @@ QWidget* AdminView::buildZonesTab() {
 
     auto* row = new QHBoxLayout();
     auto* edit = new QGroupBox(tr("Edit selected zone (FR-19, FR-26, FR-46)"), page);
+    zoneEditor_ = edit;
+    edit->setEnabled(false);   // until a zone is selected in the table
     auto* editForm = new QFormLayout(edit);
     zoneName_ = new QLineEdit(edit);
+    zoneName_->setPlaceholderText(tr("Select a zone in the table above"));
     zoneCapacity_ = new QSpinBox(edit);
     zoneCapacity_->setRange(1, 999);
     zoneReservations_ = new QCheckBox(tr("Reservations enabled"), edit);
@@ -436,6 +439,8 @@ void AdminView::refreshZones() {
     }
     reselect(zones_, selected);
     zones_->blockSignals(false);
+    // Only enable/disable here: reloading would overwrite values being typed.
+    zoneEditor_->setEnabled(!selectedText(zones_).isEmpty());
 
     // Visitor-zone pickers.
     for (QComboBox* combo : {visitorZone_, directZone_}) {
@@ -451,7 +456,11 @@ void AdminView::refreshZones() {
 
 void AdminView::loadZoneIntoEditor() {
     const auto zone = app_.system().findZone(ss(selectedText(zones_)));
-    if (!zone) return;
+    zoneEditor_->setEnabled(zone != nullptr);
+    if (!zone) {
+        zoneName_->clear();
+        return;
+    }
     zoneName_->setText(qs(zone->getName()));
     zoneCapacity_->setValue(zone->getCapacity());
     zoneReservations_->setChecked(zone->isReservationEnabled());
@@ -595,6 +604,7 @@ QWidget* AdminView::buildEnforcementTab() {
     layout->addWidget(violations_, 2);
     layout->addWidget(pageTitle(tr("Security alerts"), page));
     alerts_ = makeTable({tr("Alert"), tr("Type"), tr("Raised"), tr("Status"), tr("Description")}, page);
+    wrapText(alerts_);
     layout->addWidget(alerts_, 1);
     auto* ack = button(tr("Acknowledge alert"), page, "secondary");
     layout->addWidget(ack, 0, Qt::AlignLeft);
