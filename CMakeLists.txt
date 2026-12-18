@@ -9,8 +9,17 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-option(ERKENLY_BUILD_GUI   "Build the Qt desktop application"        ON)
-option(ERKENLY_BUILD_TESTS "Build the GoogleTest acceptance tests"   ON)
+if(ANDROID)
+    # Android build (Qt for Android's qt-cmake): only the phone app.
+    set(_erkenly_desktop OFF)
+    set(_erkenly_mobile ON)
+else()
+    set(_erkenly_desktop ON)
+    set(_erkenly_mobile OFF)
+endif()
+option(ERKENLY_BUILD_GUI    "Build the Qt desktop application"                  ${_erkenly_desktop})
+option(ERKENLY_BUILD_TESTS  "Build the GoogleTest acceptance tests"             ${_erkenly_desktop})
+option(ERKENLY_BUILD_MOBILE "Build the Qt Quick mobile app (Android or desktop)" ${_erkenly_mobile})
 
 if(MSVC)
     add_compile_options(/W4 /permissive- /utf-8 /EHsc)
@@ -52,6 +61,7 @@ set(PERSISTENCE_SOURCES
 
 set(CONTROLLER_SOURCES
     src/controller/AdminController.cpp
+    src/controller/ApiRouter.cpp
     src/controller/ApplicationController.cpp
     src/controller/AuthController.cpp
     src/controller/ControllerContext.cpp
@@ -63,18 +73,21 @@ set(CONTROLLER_SOURCES
     src/controller/VisitorController.cpp
 )
 
-add_library(erkenly_core STATIC ${MODEL_SOURCES} ${PERSISTENCE_SOURCES} ${CONTROLLER_SOURCES})
-target_include_directories(erkenly_core PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/model
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/controller
-    ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
+# The phone app keeps no data, so the Android build does not need this library.
+if(NOT ANDROID)
+    add_library(erkenly_core STATIC ${MODEL_SOURCES} ${PERSISTENCE_SOURCES} ${CONTROLLER_SOURCES})
+    target_include_directories(erkenly_core PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/model
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/controller
+        ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
+endif()
 
 # ---------------------------------------------------------------------------
 # Desktop application (View layer, Qt 6 Widgets).
 # ---------------------------------------------------------------------------
 if(ERKENLY_BUILD_GUI)
-    find_package(Qt6 REQUIRED COMPONENTS Widgets PrintSupport)
+    find_package(Qt6 REQUIRED COMPONENTS Widgets PrintSupport Network)
     set(CMAKE_AUTOMOC ON)
 
     set(VIEW_SOURCES
@@ -84,6 +97,8 @@ if(ERKENLY_BUILD_GUI)
         src/view/LoginView.cpp
         src/view/MainWindow.cpp
         src/view/ManagerView.cpp
+        src/view/MobileConnectionDialog.cpp
+        src/network/MobileServer.cpp
         src/view/ParkingMapWidget.cpp
         src/view/PaymentDialog.cpp
         src/view/QrCodeWidget.cpp
@@ -97,9 +112,16 @@ if(ERKENLY_BUILD_GUI)
     )
 
     add_executable(Erkenly WIN32 MACOSX_BUNDLE ${VIEW_SOURCES})
-    target_include_directories(Erkenly PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/view)
-    target_link_libraries(Erkenly PRIVATE erkenly_core Qt6::Widgets Qt6::PrintSupport)
+    target_include_directories(Erkenly PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/view ${CMAKE_CURRENT_SOURCE_DIR}/src/network)
+    target_link_libraries(Erkenly PRIVATE erkenly_core Qt6::Widgets Qt6::PrintSupport Qt6::Network)
     set_target_properties(Erkenly PROPERTIES OUTPUT_NAME "Erkenly")
+endif()
+
+# ---------------------------------------------------------------------------
+# Mobile app (Qt Quick, Android). It talks to the desktop app over the Wi-Fi.
+# ---------------------------------------------------------------------------
+if(ERKENLY_BUILD_MOBILE)
+    add_subdirectory(src/mobile)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -128,6 +150,7 @@ if(ERKENLY_BUILD_TESTS)
         tests/EnforcementTests.cpp
         tests/VisitorAndAdminTests.cpp
         tests/PersistenceTests.cpp
+        tests/MobileApiTests.cpp
     )
     target_include_directories(erkenly_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
     target_link_libraries(erkenly_tests PRIVATE erkenly_core GTest::gtest_main)

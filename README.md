@@ -3,7 +3,9 @@
 Phase 3 code prototype of the Software Engineering course project (Team T9).
 It implements the Phase 1 requirements and the Phase 2 models (class diagram,
 use cases, sequence, activity and state diagrams) as a **C++17 desktop
-application with a Qt 6 graphical interface**, structured as **Model–View–Controller**.
+application with a Qt 6 graphical interface**, structured as **Model–View–Controller**,
+plus an **Android mobile app** (Qt Quick) that works with the desktop app over the Wi-Fi
+(see [Section 3](#3-mobile-app-android)).
 
 ![Student permit screen](docs/screenshots/02-student-permit.png)
 
@@ -11,8 +13,8 @@ application with a Qt 6 graphical interface**, structured as **Model–View–Co
 |---|---|
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Refined design: MVC layers, SOLID, the 28 class-diagram classes, **every extra class**, every deviation from the diagrams, decisions agreed with the project owner, requirement traceability |
 | [`docs/MANUAL_TESTS.md`](docs/MANUAL_TESTS.md) | Manual test script for every acceptance test AT-01 … AT-46 |
-| `tests/` | 53 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) |
-| `docs/screenshots/` | Screenshots of the main screens |
+| `tests/` | 58 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) and the mobile connection |
+| `docs/screenshots/` | Screenshots of the main screens (`mobile/` = the phone app) |
 
 ---
 
@@ -43,6 +45,7 @@ This is a GitHub repository for the Cairo University Fundamentals of Software En
 | Visitors | Online or at-gate requests, admin issues a time-bound visitor QR pass after zone/capacity checks, SMS to the visitor, "show my pass" without an account | FR-31 … FR-35 |
 | Enforcement | Security logs violations with photo evidence, fine calculated (Unpaid), owner notified by SMS + portal, users view evidence and pay one or more fines, overdue fines suspend the permit until paid | FR-36 … FR-42 |
 | Alerts | Repeated failed scans, expired/revoked permit use, safety hazards, blacklisted / repeat offenders, unregistered vehicles | FR-43, FR-44 |
+| Mobile app (Android) | Students, faculty, staff, security officers and visitors use the system from their phone; the data stays on the PC, so a request made on a phone appears in the desktop app straight away | Section 3 |
 | Administration & reports | Manage users, vehicles (blacklist), permits (revoke / reactivate / renew), zones (capacity, categories, reservations), usage / violation / peak-demand reports; university management sign-in | FR-45, FR-46 |
 
 External hardware and services (RFID/QR readers, gates, parking sensors, payment
@@ -59,7 +62,7 @@ verification codes).
 ### Requirements
 * A C++17 compiler (MSVC 2019+, GCC 9+, Clang 10+)
 * CMake ≥ 3.21
-* **Qt 6** (Widgets + PrintSupport; Qt 6.2 or newer). Free open-source installer: <https://www.qt.io/download-qt-installer>
+* **Qt 6** (Widgets, PrintSupport, Network; Qt 6.4 or newer). Free open-source installer: <https://www.qt.io/download-qt-installer>
 * GoogleTest is optional: if it is not installed, CMake downloads it automatically (needs internet on the first configure).
   Use `-DERKENLY_BUILD_TESTS=OFF` to skip the tests.
 
@@ -78,7 +81,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<path-to-Qt>/
 cmake --build build --config Release
 ```
 Run the application (`build/Erkenly`, or `build\Release\Erkenly.exe` with Visual Studio).
-On Windows, if the executable cannot find the Qt DLLs, run Qt's deployment tool once:
+On Windows, if the executable cannot find the Qt DLLs, run Qt's deployment tool once
+(run it again after updating: the app now also uses `Qt6Network.dll` for the phone connection):
 ```bash
 <path-to-Qt>/6.x.x/<compiler>/bin/windeployqt build/Release/Erkenly.exe
 ```
@@ -92,7 +96,7 @@ sudo apt install build-essential cmake qt6-base-dev libgl1-mesa-dev libgtest-dev
 ```bash
 ctest --test-dir build --output-on-failure
 ```
-(or run `build/erkenly_tests` directly). Expected result: `100% tests passed, 0 tests failed out of 53`.
+(or run `build/erkenly_tests` directly). Expected result: `100% tests passed, 0 tests failed out of 58`.
 
 ### Data
 On first start the application creates a `data` folder next to the executable
@@ -102,7 +106,103 @@ Use **File › Reset demo data** to start over, or `--data <folder>` to use anot
 
 ---
 
-## 3. Demo accounts
+## 3. Mobile app (Android)
+
+The phone app is for **students, faculty, staff, security officers and visitors**.
+Administrators and university management keep using the desktop app.
+
+**How it works.** The desktop app on the PC is the server: it keeps all the data and
+answers the phones over the Wi-Fi. The phone app keeps no data of its own, so
+everything done on a phone (a vehicle request, a reservation, a paid fine, a logged
+violation) is on the PC immediately and the administrator sees it there. A phone can
+only work while the Erkenly desktop app is running and the phone is on the same Wi-Fi.
+
+| Who | What the phone app offers |
+|---|---|
+| Student / Faculty / Staff | Log in, create and verify an account, reset the password · digital permit with full-screen QR pass · live zone availability, campus map and directions · reserve / cancel a space · fines with the evidence photo, pay one or more fines · register a vehicle (attach the license from the phone) and pay the fee · edit vehicle model / colour · notifications |
+| Security officer | Verify a permit (RFID number or QR text) · look up a plate · log a violation with a photo from the phone · record a visitor at the gate · see and acknowledge security alerts |
+| Visitor (no account) | Request a temporary parking pass · show the issued QR pass |
+
+The simulated payment gateway response is chosen on the phone's payment screen,
+exactly as in the desktop payment dialog. Gate scanners, sensors, the clock and the
+SMS / e-mail outbox stay in the desktop **Simulator** window.
+
+| PC: connection window | Phone: permit | Phone: parking | Phone: fines | Phone: security |
+|---|---|---|---|---|
+| ![](docs/screenshots/mobile/00-pc-connection-window.png) | ![](docs/screenshots/mobile/03-permit.png) | ![](docs/screenshots/mobile/04-parking.png) | ![](docs/screenshots/mobile/07-fines-evidence.png) | ![](docs/screenshots/mobile/12-security-violation.png) |
+
+### Connecting a phone
+1. On the PC start Erkenly and press **Mobile** (header) → **Turn on**. When Windows
+   asks whether to allow Erkenly on the network, allow it on **private networks**.
+2. The window shows the **PC address** (e.g. `http://192.168.1.20:8765`) and a
+   6-digit **pairing code**.
+3. On the phone open Erkenly, type the address (just `192.168.1.20` is enough) and
+   the code, press **Connect**, then log in with a demo account (Section 4).
+
+The phone remembers the PC. **New pairing code** in the PC window disconnects all
+phones (they have to pair again). The connection setting is remembered, so the server
+starts by itself the next time the desktop app opens.
+
+### Building the Android app from the command line (no Qt Creator)
+One-time setup on Windows (paths match an installation in `F:\Qt`; adapt them if yours differ):
+
+1. **Qt for Android** – run `F:\Qt\MaintenanceTool.exe` → *Add or remove components* →
+   *Qt 6.12.1* → tick **Android** (the `arm64-v8a` build is the one modern phones need).
+2. **JDK 17** – install e.g. Eclipse Temurin 17 and set `JAVA_HOME` to its folder.
+3. **Android SDK + NDK** – download the *Android command-line tools* from
+   <https://developer.android.com/studio#command-tools>, unzip them to
+   `C:\Android\sdk\cmdline-tools\latest`, then in a Command Prompt:
+   ```bash
+   C:\Android\sdk\cmdline-tools\latest\bin\sdkmanager --sdk_root=C:\Android\sdk "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+   ```
+   ```bash
+   C:\Android\sdk\cmdline-tools\latest\bin\sdkmanager --sdk_root=C:\Android\sdk --licenses
+   ```
+   The exact SDK platform and NDK versions each Qt release expects are listed on
+   <https://doc.qt.io/qt-6/android-getting-started.html> – if the page names different
+   versions for Qt 6.12, install those instead (and use that NDK folder below).
+
+Build the APK (Command Prompt, in the repository folder):
+```bash
+set PATH=F:\Qt\Tools\CMake_64\bin;F:\Qt\Tools\Ninja;%PATH%
+```
+```bash
+F:\Qt\6.12.1\android_arm64_v8a\bin\qt-cmake.bat -S . -B build-android -G Ninja -DCMAKE_BUILD_TYPE=Debug -DQT_HOST_PATH=F:\Qt\6.12.1\mingw_64 -DANDROID_SDK_ROOT=C:\Android\sdk -DANDROID_NDK_ROOT=C:\Android\sdk\ndk\27.2.12479018
+```
+```bash
+cmake --build build-android --target apk
+```
+For Android the build contains only the phone app (the desktop app and the tests are
+switched off automatically). A *Debug* build gives an APK that is signed with the
+debug key, so it can be installed directly. Find it with:
+```bash
+dir /s /b build-android\*.apk
+```
+Install it either by copying the `.apk` to the phone and opening it (allow *Install
+unknown apps* when asked), or over USB with *USB debugging* switched on in the phone's
+developer options:
+```bash
+C:\Android\sdk\platform-tools\adb install -r <path-to-the-apk>
+```
+
+**Trying the phone app on the PC (optional).** `-DERKENLY_BUILD_MOBILE=ON` in the normal
+desktop configure step also builds `ErkenlyMobile`, a phone-sized window of the same app;
+connect it to `127.0.0.1`. On Windows deploy it with
+`windeployqt --qmldir src/mobile/qml build/ErkenlyMobile.exe`.
+
+### If the phone cannot connect
+* The PC window must say **ON**, and the desktop app must stay open.
+* Phone and PC must be on the **same Wi-Fi**. Guest / campus networks often block
+  traffic between devices; a home router or the phone's own hotspot (connect the PC to
+  it) works.
+* Windows Firewall: *Windows Security → Firewall & network protection → Allow an app
+  through firewall* → tick Erkenly for *Private*.
+* The PC's address can change after a restart – check the PC window and use
+  *Connect to a different PC* on the phone's login screen.
+
+---
+
+## 4. Demo accounts
 
 | Role | Sign in with | Password |
 |---|---|---|
@@ -123,7 +223,7 @@ RFID cards: Ahmed `RFID-1001`, Sara `RFID-2001`, Hany `RFID-3001`. Gates: `G-A1`
 
 ---
 
-## 4. Business rules (assumptions agreed with the project owner)
+## 5. Business rules (assumptions agreed with the project owner)
 
 The Phase 1/2 documents do not give these values; they were confirmed before
 implementation and all live in `src/model/support/ParkingRules.*`.
@@ -151,7 +251,7 @@ implementation and all live in `src/model/support/ParkingRules.*`.
 
 ---
 
-## 5. Project structure
+## 6. Project structure
 
 ```
 src/
@@ -160,6 +260,8 @@ src/
   persistence/    IDataStore, JsonDataStore, SeedData
   controller/     ApplicationController + one controller per feature area
   view/           Qt widgets (MainWindow, LoginView, CampusUserView, AdminView, ...)
+  network/        MobileServer: the PC side of the phone connection (Wi-Fi)
+  mobile/         Android app: ApiClient, QrImageProvider, qml/ screens (Qt Quick)
   main.cpp
 tests/            GoogleTest acceptance tests (AT-01 ... AT-46)
 third_party/      nlohmann/json (MIT), Nayuki QR Code generator (MIT)

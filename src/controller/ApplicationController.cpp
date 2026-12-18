@@ -12,7 +12,8 @@ ApplicationController::ApplicationController(std::unique_ptr<IDataStore> store)
       visitors_(context_, auth_),
       admin_(context_, auth_),
       reports_(context_, auth_),
-      simulation_(context_) {
+      simulation_(context_),
+      api_(context_) {
     ParkingSystem::bind(&system_);
 }
 
@@ -35,6 +36,7 @@ ApplicationController::StartResult ApplicationController::start(const SeedAssets
 void ApplicationController::resetToDemoData(const SeedAssets& assets) {
     auth_.logout();
     vehicles_.cancelDraft();
+    api_.disconnectAll();   // phone sessions refer to the old accounts
     Clock::reset();
     SeedData::populate(system_, assets);
     context_.commit();

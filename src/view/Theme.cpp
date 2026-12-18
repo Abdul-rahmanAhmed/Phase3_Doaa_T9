@@ -86,7 +86,7 @@ QHeaderView::section { background: #eef2f7; color: #3e4c59; padding: 5px; border
 QScrollArea#pageScroll, QScrollArea#pageScroll > QWidget > QWidget { background: transparent; }
 QLabel#pageTitle { font-size: 15pt; font-weight: 700; color: #12355b; }
 QLabel#hint { color: #616e7c; }
-QLabel#card { background: #ffffff; border: 1px solid #d5dbe5; border-radius: 8px; padding: 10px; }
+QLabel#card, QFrame#card { background: #ffffff; border: 1px solid #d5dbe5; border-radius: 8px; padding: 10px; }
 QFrame#header { background: #12355b; }
 QFrame#header QLabel { color: #ffffff; }
 QFrame#brandPanel { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #12355b, stop:1 #1d6fa5); border-radius: 10px; }

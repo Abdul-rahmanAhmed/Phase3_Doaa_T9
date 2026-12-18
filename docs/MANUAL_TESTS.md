@@ -3,7 +3,7 @@
 Every acceptance test of Phase 2 Section 10 can be executed by hand in the GUI
 with the demo data. Start from fresh data (**File › Reset demo data**). The
 **Simulator** button (header) opens the gate scanner, sensors, clock and the
-SMS/e-mail outbox. The same tests also run automatically (53 GoogleTest tests): `ctest --test-dir build`.
+SMS/e-mail outbox. The same tests also run automatically (58 GoogleTest tests): `ctest --test-dir build`.
 
 | Test | Steps in the application | Expected result |
 |---|---|---|
@@ -53,3 +53,21 @@ SMS/e-mail outbox. The same tests also run automatically (53 GoogleTest tests): 
 | AT-44 | Record *Blocking Lane*; blacklist a vehicle and record a violation; record a 3rd violation for `ABC 123`; record plate `NEW 404` | Escalation / unregistered-plate alerts; a normal first violation raises none |
 | AT-45 | Admin → *Users* → suspend Mariam (login refused) → reactivate; *Vehicles & Permits* → revoke / reactivate / renew; blacklist | Changes saved and applied immediately |
 | AT-46 | Admin → *Zones & Rules* → change capacity / categories, *Create zone*; *Reports* → generate the three reports; management login → *View reports* | Zone updated (new spaces & gate); reports with entries, violations and peak hour |
+
+## Mobile app (Android)
+
+Preparation: on the PC press **Mobile › Turn on**; on the phone (same Wi-Fi) enter the
+PC address and the pairing code. Start from fresh demo data.
+
+| Test | Steps | Expected result |
+|---|---|---|
+| MT-01 | Phone: enter a wrong pairing code, then the right one | Wrong code refused; right code opens the log-in screen; PC window shows *Paired phones: 1* |
+| MT-02 | Phone: log in as `admin@cu.edu.eg` | Refused: "Administrators use the Erkenly desktop app on the PC." |
+| MT-03 | Phone: log in as Ahmed (`Student@123`) while the PC is logged in as the administrator | Both stay logged in; phone shows permit UP-0001 with its QR code |
+| MT-04 | Phone (Ahmed): *Fines* → *Show evidence photo* → tick the fine → pay with *Decline*, then *Retry* with *Approve* | Photo shown; decline keeps the fine unpaid; approve shows the receipt; PC *Fines & Violations* shows *Paid* |
+| MT-05 | Phone (Mariam): *More › Register a new vehicle* → plate `MRM 100`, attach a PDF or photo from the phone → pay | PC administrator sees `MRM 100` in *Vehicle Requests* (PendingReview) straight away; after approval the phone shows the new permit |
+| MT-06 | Phone (Ahmed): *Reserve* → zone A, tomorrow, 2 h → *Reserve*; then cancel it | Confirmation code shown; the reservation is listed on the phone and in the PC data; after cancelling it shows *Cancelled* |
+| MT-07 | Phone (security): *Verify* `RFID-1001`; *Violation* → plate `ABC 123`, photo from the phone → *Submit* | "Permit UP-0001 is VALID"; violation and fine appear on the PC and in Ahmed's phone *Fines* tab |
+| MT-08 | Phone (log-in screen): *I'm a visitor* → request a pass; PC administrator issues it; phone → *Show my pass* | Request appears in the PC *Visitors* tab; after issuing, the phone shows the QR pass |
+| MT-09 | PC: *New pairing code*, then use the phone | At its next action the phone returns to the connect screen and asks to pair again |
+| MT-10 | PC: *Turn off* (or close the desktop app), then use the phone | Phone shows "Cannot reach the PC ..." |

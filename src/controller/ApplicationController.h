@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "AdminController.h"
+#include "ApiRouter.h"
 #include "AuthController.h"
 #include "ControllerContext.h"
 #include "EnforcementController.h"
@@ -51,6 +52,7 @@ public:
     AdminController& admin() { return admin_; }
     ReportController& reports() { return reports_; }
     SimulationController& simulation() { return simulation_; }
+    ApiRouter& api() { return api_; }   // requests from paired phones
 
 private:
     std::unique_ptr<IDataStore> store_;
@@ -64,4 +66,5 @@ private:
     AdminController admin_;
     ReportController reports_;
     SimulationController simulation_;
+    ApiRouter api_;
 };
