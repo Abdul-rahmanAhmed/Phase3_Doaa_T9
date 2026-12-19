@@ -220,7 +220,7 @@ only parameters a functional requirement strictly needs are added; every deviati
 | `VisitorPermit` | – | associations to its `ParkingZone` and `Visitor` | UC-08 step 3 (permitted zone) and notifications. |
 | `Reservation` | `create()`, `cancel()`, `overlapsWith()` | `+ activate()`, `complete()`, `expire()` | Transitions of the "Reserve Parking Space" state diagram (parkingTimeStarts, releaseSpace, gracePeriodExpired). |
 | `ParkingSpace` | – | `+ refreshStatus()` | State diagram `entry / releaseSpot()`. |
-| `Fine` | `markPaid()`, `isPaid()` | `+ markOverdue()`, `markPaymentPending()`, `markPaymentFailed()`, `isOverdue()` | Transitions of the "Pay Parking Fine" state diagram. |
+| `Fine` | `markPaid()`, `isPaid()` | `+ markOverdue()`, `markPaymentPending()`, `markPaymentFailed()`, `retryPayment()`, `isOverdue()` | Transitions of the "Pay Parking Fine" state diagram. |
 | `Violation` | – | attribute `plateNumber` | SD-03 constructs the violation with the plate; UC-06 2a logs unregistered vehicles "against the plate number". |
 | `Report` | – | attribute `content` | The diagram has no attribute for the generated report body. |
 | `AccessLog` | `getEventsByPeriod(start, end)` | `static` | It queries the whole log, so it belongs to the class, not an instance. |
@@ -242,7 +242,7 @@ only parameters a functional requirement strictly needs are added; every deviati
 | SD-04 `Permit(permitId, allowedZones, expiryDate)` | abstract `Permit` with zones | `UniversityPermit(permitId, rfidCardId, expiryDate)`; zones come from the holder's category and the admin's access rules (FR-19). |
 | Unpaid vs overdue fines | FR-27/UC-05 text: overdue; UC-05 activity: unpaid | Only **overdue** fines restrict privileges; they suspend the permit and block reservations until paid. |
 | Unregistered plate | UC-06 2a logs it; SD-03 / activity diagram raise an alert, no fine | Logged with evidence + alert; no fine. |
-| Payment failure | UC-02 4a abort; state diagram PaymentFailed → retryPayment | The payment dialog allows retry; cancelling saves nothing. |
+| Payment failure | UC-02 4a abort; state diagram PaymentFailed → retryPayment; UC-07 5a / AT-42: a declined fine "remains Unpaid" | Registration: the payment dialog allows retry; cancelling saves nothing. Fines: after a failed attempt the fine goes PaymentFailed → `retryPayment()` → *Unpaid* (or *Overdue* past its due date), so it shows as unpaid and can be paid again; the failed attempt stays recorded as a *Declined* / *Failed* payment. |
 | Visitor request at the gate | FR-31 request; `registerVisitorAtGate` returns `VisitorPermit` | Returns a *Pending* `VisitorPermit` (the request); the admin issues it (UC-08). |
 | Sequence-diagram names | e.g. `Visitor(visitorId, name, phone, purpose)`, `requestTempPass()`, `zone.reserveSpace()`, `sensor.readOccupancyStatus()` | Class-diagram names used: `Visitor(visitorId, fullName, phone)`, `submitRequest()`, `User::reserveSpace()`, `ParkingSensor::detectStatus()/sendReading()`. |
 | Use-case actor "IT System Admin" performs the manual gate override | `Administrator::performManualOverride()` | Done by the Administrator, as in the class diagram. |
@@ -296,7 +296,14 @@ only parameters a functional requirement strictly needs are added; every deviati
 Non-functional requirements in the prototype: passwords are stored as salted
 SHA-256 hashes and every protected operation checks the session and role
 (NFR-03, NFR-04); QR tokens carry a signature so altered codes are rejected.
-NFR-01/02 (response time) are met easily by the in-memory model; NFR-05
-(encrypted transport), NFR-06 (availability), NFR-08 (web browsers) and
-NFR-09 (daily backups) concern a deployed networked system and are outside a
-desktop prototype — the JSON data folder can simply be copied as a backup.
+NFR-01/02 (response time) are met easily by the in-memory model. NFR-06
+(availability), NFR-08 (web browsers) and NFR-09 (daily backups) concern a
+deployed networked system and are outside the prototype — the JSON data folder
+can simply be copied as a backup.
+
+**NFR-05 (encrypted transport) is not met by the phone connection.** The phone
+app and the PC talk plain HTTP over the local Wi-Fi: only a paired phone (6-digit
+code shown on the PC, then a random 128-bit token) is served, but someone on the
+same Wi-Fi could read the traffic, including passwords typed on the phone.
+A deployed system would serve HTTPS with a certificate; the prototype leaves this
+out because the PC has no certificate a phone would trust.

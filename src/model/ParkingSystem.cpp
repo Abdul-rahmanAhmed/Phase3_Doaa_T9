@@ -579,6 +579,7 @@ std::vector<std::string> ParkingSystem::refresh() {
     // Fine state diagram: Unpaid --dueDatePassed()--> Overdue.
     for (const auto& violation : violations_) {
         const auto fine = violation->getFine();
+        if (fine) fine->retryPayment(now);   // data saved by an older version may still say PaymentFailed
         if (!fine || fine->getStatus() != Fine::kUnpaid || !fine->isOverdue(now)) continue;
         fine->markOverdue();
         changes.push_back("Fine " + fine->getFineId() + " is now overdue.");

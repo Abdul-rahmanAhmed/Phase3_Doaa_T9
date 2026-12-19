@@ -80,6 +80,10 @@ void Fine::markPaymentFailed() {
     if (!isPaid()) status_ = kPaymentFailed;
 }
 
+void Fine::retryPayment(Clock::TimePoint now) {
+    if (status_ == kPaymentFailed) status_ = now > dueDate_ ? kOverdue : kUnpaid;
+}
+
 bool Fine::isOverdue(Clock::TimePoint now) const { return !isPaid() && now > dueDate_; }
 
 // ================================================================== Payment ==

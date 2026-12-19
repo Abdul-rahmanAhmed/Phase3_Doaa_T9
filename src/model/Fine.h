@@ -3,9 +3,10 @@
 // Class diagram: Fine   (Fine --> Payment "paid by")
 // States follow the "Pay Parking Fine" state diagram:
 //   Unpaid -> Overdue (dueDatePassed) ; Unpaid/Overdue -> PaymentPending
-//   PaymentPending -> Paid | PaymentFailed ; PaymentFailed -> retry
+//   PaymentPending -> Paid | PaymentFailed ;
+//   PaymentFailed --retryPayment()--> Unpaid [due date not passed] | Overdue [passed]
 // Extra transition operations: markOverdue(), markPaymentPending(),
-// markPaymentFailed(); isOverdue() answers "unpaid and past due date".
+// markPaymentFailed(), retryPayment(); isOverdue() answers "unpaid and past due date".
 // ---------------------------------------------------------------------------
 #include <memory>
 #include <string>
@@ -32,6 +33,9 @@ public:
     void markOverdue();
     void markPaymentPending();
     void markPaymentFailed();
+    // Back to Unpaid or Overdue after a failed attempt, so the fine can be paid again
+    // (UC-07 5a / AT-42: a declined payment leaves the fine unpaid).
+    void retryPayment(Clock::TimePoint now);
     bool isOverdue(Clock::TimePoint now) const;
 
     const std::string& getFineId() const { return fineId_; }
