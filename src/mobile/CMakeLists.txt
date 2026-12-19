@@ -80,4 +80,8 @@ set_target_properties(ErkenlyMobile PROPERTIES
     QT_ANDROID_VERSION_CODE 1
     QT_ANDROID_APP_NAME "Erkenly"              # name under the icon (Qt 6.8+)
     QT_ANDROID_PACKAGE_NAME "com.erkenly.mobile"
+    # Apps that target Android 17 (SDK 37) are cut off from devices on the local Wi-Fi
+    # (the PC) unless the user grants a separate "local network" permission; the phone
+    # then just times out. Targeting Android 16 keeps the PC reachable on all versions.
+    QT_ANDROID_TARGET_SDK_VERSION 36
 )
