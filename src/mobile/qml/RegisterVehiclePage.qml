@@ -11,10 +11,10 @@ AppPage {
 
     Card {
         Hint { text: qsTr("Enter the vehicle details exactly as on the registration license and attach a copy of it.") }
-        TextField { id: plate; Layout.fillWidth: true; placeholderText: qsTr("License plate (e.g. ABC 1234)"); inputMethodHints: Qt.ImhUppercaseOnly }
-        TextField { id: make; Layout.fillWidth: true; placeholderText: qsTr("Make (e.g. Toyota)") }
-        TextField { id: model; Layout.fillWidth: true; placeholderText: qsTr("Model (e.g. Corolla)") }
-        TextField { id: color; Layout.fillWidth: true; placeholderText: qsTr("Colour") }
+        TextField { id: plate; Layout.fillWidth: true; placeholderText: qsTr("License plate (e.g. ABC 1234)"); inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhNoPredictiveText }
+        TextField { id: make; Layout.fillWidth: true; placeholderText: qsTr("Make (e.g. Toyota)"); inputMethodHints: Qt.ImhNoPredictiveText }
+        TextField { id: model; Layout.fillWidth: true; placeholderText: qsTr("Model (e.g. Corolla)"); inputMethodHints: Qt.ImhNoPredictiveText }
+        TextField { id: color; Layout.fillWidth: true; placeholderText: qsTr("Colour"); inputMethodHints: Qt.ImhNoPredictiveText }
         Label { text: qsTr("Registration license (PDF, JPG or PNG)"); color: Style.muted; font.pixelSize: 13 }
         RowLayout {
             Layout.fillWidth: true

@@ -8,8 +8,8 @@ AppPage {
 
     Card {
         Hint { text: qsTr("Enter the 6-digit code that was e-mailed to you.") }
-        TextField { id: emailField; Layout.fillWidth: true; placeholderText: qsTr("University e-mail"); inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase }
-        TextField { id: code; Layout.fillWidth: true; placeholderText: qsTr("Verification code"); inputMethodHints: Qt.ImhDigitsOnly; maximumLength: 6 }
+        TextField { id: emailField; Layout.fillWidth: true; placeholderText: qsTr("University e-mail"); inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText }
+        TextField { id: code; Layout.fillWidth: true; placeholderText: qsTr("Verification code"); inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhNoPredictiveText; maximumLength: 6 }
         Banner { id: banner }
         Button {
             Layout.fillWidth: true

@@ -13,7 +13,7 @@ plus an **Android mobile app** (Qt Quick) that works with the desktop app over t
 |---|---|
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Refined design: MVC layers, SOLID, the 28 class-diagram classes, **every extra class**, every deviation from the diagrams, decisions agreed with the project owner, requirement traceability |
 | [`docs/MANUAL_TESTS.md`](docs/MANUAL_TESTS.md) | Manual test script for every acceptance test AT-01 … AT-46 |
-| `tests/` | 58 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) and the mobile connection |
+| `tests/` | 59 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) and the mobile connection |
 | `docs/screenshots/` | Screenshots of the main screens (`mobile/` = the phone app) |
 
 ---
@@ -106,7 +106,7 @@ sudo apt install build-essential cmake qt6-base-dev libgl1-mesa-dev libgtest-dev
 ```bash
 ctest --test-dir build --output-on-failure
 ```
-(or run `build/erkenly_tests` directly). Expected result: `100% tests passed, 0 tests failed out of 58`.
+(or run `build/erkenly_tests` directly). Expected result: `100% tests passed, 0 tests failed out of 59`.
 
 ### Data
 On first start the application creates a `data` folder next to the executable
@@ -126,6 +126,8 @@ answers the phones over the Wi-Fi. The phone app keeps no data of its own, so
 everything done on a phone (a vehicle request, a reservation, a paid fine, a logged
 violation) is on the PC immediately and the administrator sees it there. A phone can
 only work while the Erkenly desktop app is running and the phone is on the same Wi-Fi.
+The connection is plain HTTP (not encrypted, see NFR-05 in `docs/DESIGN.md`), so use it
+on a Wi-Fi you trust, such as a home network or your phone's hotspot.
 
 | Who | What the phone app offers |
 |---|---|

@@ -260,7 +260,10 @@ std::shared_ptr<Payment> User::payFines(const std::vector<std::string>& fineIds,
                               ". Transaction " + payment->getTransactionRef() + ".",
                           Notification::kPortal);
     } else {
-        for (const auto& fine : selected) fine->markPaymentFailed();
+        for (const auto& fine : selected) {
+            fine->markPaymentFailed();
+            fine->retryPayment(Clock::now());   // state diagram: back to Unpaid / Overdue, payable again
+        }
         system.notifyUser(shared_from_this(),
                           "Payment for fine(s) " + TextUtil::join(fineIds, ", ") + " was not completed (" +
                               payment->getStatus() + "). The fine(s) remain unpaid.",

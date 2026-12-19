@@ -47,8 +47,8 @@ AppPage {
 
     SectionTitle { text: qsTr("Already issued? Show my QR pass") }
     Card {
-        TextField { id: lookupId; Layout.fillWidth: true; placeholderText: qsTr("ID number") }
-        TextField { id: lookupPhone; Layout.fillWidth: true; placeholderText: qsTr("Mobile phone"); inputMethodHints: Qt.ImhDialableCharactersOnly }
+        TextField { id: lookupId; Layout.fillWidth: true; placeholderText: qsTr("ID number"); inputMethodHints: Qt.ImhNoPredictiveText }
+        TextField { id: lookupPhone; Layout.fillWidth: true; placeholderText: qsTr("Mobile phone"); inputMethodHints: Qt.ImhDialableCharactersOnly | Qt.ImhNoPredictiveText }
         Button {
             Layout.fillWidth: true
             text: qsTr("Show my pass")

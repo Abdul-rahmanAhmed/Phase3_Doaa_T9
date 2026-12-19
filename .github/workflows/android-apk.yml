@@ -77,6 +77,10 @@ jobs:
           mkdir -p apk
           find build-android -name "*.apk" -exec cp {} apk/Erkenly.apk \;
           ls -l apk
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)aapt
+          echo "Package, SDK levels and permissions of the APK:"
+          "$AAPT" dump badging apk/Erkenly.apk | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|application-label)" || true
+          unzip -p apk/Erkenly.apk AndroidManifest.xml > /dev/null && "$AAPT" dump xmltree apk/Erkenly.apk --file AndroidManifest.xml | grep -iE "usesCleartextTraffic|networkSecurityConfig" || true
           echo "QML modules and plugins packed in the APK:"
           unzip -l apk/Erkenly.apk | grep -oE "lib/arm64-v8a/lib(qml_|plugins_)[^ ]*" | sort | head -n 80
 

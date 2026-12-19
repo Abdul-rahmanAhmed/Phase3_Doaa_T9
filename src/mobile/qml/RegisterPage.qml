@@ -17,16 +17,16 @@ AppPage {
                     { label: qsTr("Faculty (Professor / Teaching Assistant)"), value: "Faculty" },
                     { label: qsTr("Staff"), value: "Staff" }]
         }
-        TextField { id: universityId; Layout.fillWidth: true; placeholderText: qsTr("University ID") }
+        TextField { id: universityId; Layout.fillWidth: true; placeholderText: qsTr("University ID"); inputMethodHints: Qt.ImhNoPredictiveText }
         TextField {
             id: email
             Layout.fillWidth: true
             placeholderText: qsTr("University e-mail")
-            inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase
+            inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
         }
-        TextField { id: phone; Layout.fillWidth: true; placeholderText: qsTr("Mobile phone (optional)"); inputMethodHints: Qt.ImhDialableCharactersOnly }
-        TextField { id: password; Layout.fillWidth: true; placeholderText: qsTr("Password (8+ characters, a letter and a digit)"); echoMode: TextInput.Password }
-        TextField { id: confirm; Layout.fillWidth: true; placeholderText: qsTr("Confirm password"); echoMode: TextInput.Password }
+        TextField { id: phone; Layout.fillWidth: true; placeholderText: qsTr("Mobile phone (optional)"); inputMethodHints: Qt.ImhDialableCharactersOnly | Qt.ImhNoPredictiveText }
+        TextField { id: password; Layout.fillWidth: true; placeholderText: qsTr("Password (8+ characters, a letter and a digit)"); echoMode: TextInput.Password; inputMethodHints: Qt.ImhNoPredictiveText }
+        TextField { id: confirm; Layout.fillWidth: true; placeholderText: qsTr("Confirm password"); echoMode: TextInput.Password; inputMethodHints: Qt.ImhNoPredictiveText }
         Banner { id: banner }
         Button {
             Layout.fillWidth: true

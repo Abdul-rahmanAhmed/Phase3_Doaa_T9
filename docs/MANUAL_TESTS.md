@@ -3,7 +3,7 @@
 Every acceptance test of Phase 2 Section 10 can be executed by hand in the GUI
 with the demo data. Start from fresh data (**File › Reset demo data**). The
 **Simulator** button (header) opens the gate scanner, sensors, clock and the
-SMS/e-mail outbox. The same tests also run automatically (58 GoogleTest tests): `ctest --test-dir build`.
+SMS/e-mail outbox. The same tests also run automatically (59 GoogleTest tests): `ctest --test-dir build`.
 
 | Test | Steps in the application | Expected result |
 |---|---|---|

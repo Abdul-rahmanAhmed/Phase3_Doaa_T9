@@ -476,9 +476,11 @@ QWidget* AdminView::buildVisitorsTab() {
     auto* top = new QHBoxLayout();
     auto* pending = new QGroupBox(tr("Pending requests (online or from the gate)"), page);
     auto* pendingLayout = new QVBoxLayout(pending);
-    visitorRequests_ = makeTable({tr("Request"), tr("Visitor"), tr("ID number"), tr("Phone"), tr("Plate"), tr("Host"),
-                                  tr("From"), tr("To")},
+    // Name + ID number and the visit period share a cell (two lines) so the table fits beside the form.
+    visitorRequests_ = makeTable({tr("Request"), tr("Visitor / ID number"), tr("Phone"), tr("Plate"), tr("Host"),
+                                  tr("Visit period")},
                                  pending);
+    wrapText(visitorRequests_);
     pendingLayout->addWidget(visitorRequests_, 1);
     auto* pendingRow = new QHBoxLayout();
     visitorZone_ = new QComboBox(pending);
@@ -571,9 +573,9 @@ void AdminView::refreshVisitors() {
         const auto& p = pending[static_cast<std::size_t>(row)];
         const auto v = p->getVisitor();
         fillRow(visitorRequests_, row,
-                {qs(p->getPermitId()), v ? qs(v->getFullName()) : "-", v ? qs(v->getVisitorId()) : "-",
+                {qs(p->getPermitId()), v ? qs(v->getFullName()) + "\n" + qs(v->getVisitorId()) : "-",
                  v ? qs(v->getPhone()) : "-", qs(p->getVisitorPlate()), v ? qs(v->getHostDepartment()) : "-",
-                 formatTime(p->getValidFrom()), formatTime(p->getValidTo())});
+                 formatTime(p->getValidFrom()) + "\n" + tr("to ") + formatTime(p->getValidTo())});
     }
     reselect(visitorRequests_, selected);
     tabs_->setTabText(4, pending.empty() ? tr("Visitors") : tr("Visitors (%1)").arg(pending.size()));

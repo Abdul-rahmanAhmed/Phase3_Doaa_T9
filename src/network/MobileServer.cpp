@@ -10,6 +10,8 @@
 #include <QUrl>
 #include <QUrlQuery>
 
+#include <algorithm>
+
 namespace {
 constexpr int kMaxHeaderBytes = 16 * 1024;
 constexpr int kIdleTimeoutMs = 30000;
@@ -55,18 +57,35 @@ void MobileServer::stop() {
 }
 
 QStringList MobileServer::addresses() const {
-    QStringList result;
+    // Wi-Fi first, then wired; virtual adapters (WSL, Hyper-V, VirtualBox, VPN ...) and
+    // self-assigned 169.254.x.x addresses are left out because a phone cannot reach them.
+    struct Candidate { int rank; QString url; };
+    QList<Candidate> found;
+    const quint16 shownPort = server_.isListening() ? port() : kDefaultPort;
     for (const QNetworkInterface& interface : QNetworkInterface::allInterfaces()) {
         const auto flags = interface.flags();
         if (!(flags & QNetworkInterface::IsUp) || !(flags & QNetworkInterface::IsRunning) ||
             (flags & QNetworkInterface::IsLoopBack))
             continue;
+        const QString name = (interface.humanReadableName() + ' ' + interface.name()).toLower();
+        const bool isVirtual = interface.type() == QNetworkInterface::Virtual ||
+                               name.contains("vethernet") || name.contains("virtual") || name.contains("vmware") ||
+                               name.contains("hyper-v") || name.contains("wsl") || name.contains("docker") ||
+                               name.contains("vpn") || name.contains("tailscale") || name.contains("zerotier");
+        const int rank = isVirtual ? 3 : interface.type() == QNetworkInterface::Wifi || name.contains("wi-fi") || name.contains("wlan") ? 0
+                         : interface.type() == QNetworkInterface::Ethernet ? 1 : 2;
         for (const QNetworkAddressEntry& entry : interface.addressEntries()) {
             const QHostAddress address = entry.ip();
-            if (address.protocol() != QAbstractSocket::IPv4Protocol || address.isLoopback()) continue;
-            result << QStringLiteral("http://%1:%2").arg(address.toString()).arg(server_.isListening() ? port() : kDefaultPort);
+            if (address.protocol() != QAbstractSocket::IPv4Protocol || address.isLoopback() || address.isLinkLocal())
+                continue;
+            found.push_back({rank, QStringLiteral("http://%1:%2").arg(address.toString()).arg(shownPort)});
         }
     }
+    std::stable_sort(found.begin(), found.end(), [](const Candidate& a, const Candidate& b) { return a.rank < b.rank; });
+    const bool hasReal = !found.isEmpty() && found.front().rank < 3;
+    QStringList result;
+    for (const Candidate& candidate : found)
+        if (!hasReal || candidate.rank < 3) result << candidate.url;
     return result;
 }
 

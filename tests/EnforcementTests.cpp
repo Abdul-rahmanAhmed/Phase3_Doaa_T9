@@ -108,7 +108,10 @@ TEST_F(ErkenlyTest, AT42_PayFinesAndRestorePrivileges) {
 
     std::shared_ptr<Payment> payment;
     EXPECT_FALSE(app->enforcement().payFines(ids, "Card", Outcome::Decline, payment).ok);   // declined
-    for (const auto& fine : app->enforcement().myFines()) EXPECT_FALSE(fine->isPaid());
+    for (const auto& fine : app->enforcement().myFines()) {
+        EXPECT_FALSE(fine->isPaid());
+        EXPECT_EQ(fine->getStatus(), Fine::kOverdue);   // PaymentFailed --retryPayment()--> Overdue (due date passed)
+    }
     EXPECT_EQ(ahmed->getPermit()->getStatus(), Permit::kSuspended);
 
     ASSERT_TRUE(app->enforcement().payFines(ids, "Card", Outcome::Approve, payment).ok);
@@ -119,6 +122,18 @@ TEST_F(ErkenlyTest, AT42_PayFinesAndRestorePrivileges) {
         EXPECT_EQ(fine->getPayment(), payment);
     }
     EXPECT_EQ(ahmed->getPermit()->getStatus(), Permit::kActive);   // privileges restored
+}
+
+// UC-07 5a / AT-42: a declined payment leaves a fine that is not yet due Unpaid, and it can be paid again.
+TEST_F(ErkenlyTest, UC07_DeclinedPaymentLeavesFineUnpaid) {
+    ASSERT_TRUE(login("ahmed.hassan@cu.edu.eg", "Student@123").ok);
+    std::shared_ptr<Payment> payment;
+    EXPECT_FALSE(app->enforcement().payFines({"FIN-0001"}, "Card", Outcome::Decline, payment).ok);
+    const auto fine = app->enforcement().myFines().front();
+    EXPECT_EQ(fine->getStatus(), Fine::kUnpaid);
+    EXPECT_EQ(fine->getPayment(), nullptr);
+    ASSERT_TRUE(app->enforcement().payFines({"FIN-0001"}, "Card", Outcome::Approve, payment).ok);
+    EXPECT_EQ(fine->getStatus(), Fine::kPaid);
 }
 
 // AT-44 / FR-44: escalation alerts for hazards, blacklisted / repeat offenders and unregistered vehicles.
