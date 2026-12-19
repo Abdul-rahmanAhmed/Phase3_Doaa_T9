@@ -39,7 +39,13 @@ jobs:
             -DCMAKE_PREFIX_PATH="$(cygpath -m "$RUNNER_TEMP/Qt/$QT_VERSION/mingw_64")"
 
       - name: Build
-        run: cmake --build build
+        run: |
+          # GitHub's Windows machines have other MinGW versions installed; put the runtime
+          # DLLs of our compiler next to the programs so the right ones are loaded.
+          MINGW_BIN="$RUNNER_TEMP/Qt/Tools/${MINGW_TOOL}_64/bin"
+          cp "$MINGW_BIN"/libstdc++-6.dll "$MINGW_BIN"/libgcc_s_seh-1.dll "$MINGW_BIN"/libwinpthread-1.dll build/
+          which g++ && g++ --version | head -n 1
+          cmake --build build
 
       - name: Automated tests
         run: ctest --test-dir build --output-on-failure
