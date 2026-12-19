@@ -11,7 +11,7 @@ plus an **Android mobile app** (Qt Quick) that works with the desktop app over t
 
 | Document | Content |
 |---|---|
-| [`docs/DESIGN.md`](docs/DESIGN.md) | Refined design: MVC layers, SOLID, the 28 class-diagram classes, **every extra class**, every deviation from the diagrams, decisions agreed with the project owner, requirement traceability |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Refined design: MVC layers, SOLID, the 28 class-diagram classes, **every extra class**, every deviation from the diagrams, decisions agreed with the project owner, requirement traceability, and **everything the prototype simplifies or leaves out** (Section 8) |
 | [`docs/MANUAL_TESTS.md`](docs/MANUAL_TESTS.md) | Manual test script for every acceptance test AT-01 … AT-46 |
 | `tests/` | 59 automated GoogleTest tests covering all 46 acceptance tests (Phase 3 bonus) and the mobile connection |
 | `docs/screenshots/` | Screenshots of the main screens (`mobile/` = the phone app) |

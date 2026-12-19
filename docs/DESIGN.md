@@ -297,9 +297,8 @@ Non-functional requirements in the prototype: passwords are stored as salted
 SHA-256 hashes and every protected operation checks the session and role
 (NFR-03, NFR-04); QR tokens carry a signature so altered codes are rejected.
 NFR-01/02 (response time) are met easily by the in-memory model. NFR-06
-(availability), NFR-08 (web browsers) and NFR-09 (daily backups) concern a
-deployed networked system and are outside the prototype — the JSON data folder
-can simply be copied as a backup.
+(availability), NFR-07 (usability testing), NFR-08 (web browsers) and NFR-09
+(daily backups) are covered in Section 8.
 
 **NFR-05 (encrypted transport) is not met by the phone connection.** The phone
 app and the PC talk plain HTTP over the local Wi-Fi: only a paired phone (6-digit
@@ -307,3 +306,55 @@ code shown on the PC, then a random 128-bit token) is served, but someone on the
 same Wi-Fi could read the traffic, including passwords typed on the phone.
 A deployed system would serve HTTPS with a certificate; the prototype leaves this
 out because the PC has no certificate a phone would trust.
+
+Everything the prototype simplifies or leaves out is listed in Section 8.
+
+---
+
+## 8. Limitations and simplifications of the prototype
+
+Everything the Phase 1/2 documents ask for that this prototype does not do, or
+does in a simpler way, in one place. Deviations from the diagrams' signatures are
+in Section 6.
+
+### 8.1 Mobile app and network
+
+| Topic | What the documents say | What the prototype does | Why |
+|---|---|---|---|
+| Where the data lives | A central system that users reach from their phones (Assumptions, Interface constraint) | The **Erkenly desktop app on a PC is the server** and keeps the only copy of the data. Phones work only while that app is open with *Mobile* turned on, and only on the **same Wi-Fi** (Section 1.1). Guest / campus networks that block device-to-device traffic do not work. | Owner's decision ("PC as the Wi-Fi server"); a cloud server was out of scope. |
+| Encrypted communication | NFR-05 | **Not met.** Plain HTTP on port 8765. Only paired phones (6-digit code + 128-bit token) are served, but traffic, including passwords typed on a phone, can be read by others on the same Wi-Fi. | HTTPS needs a certificate the phone trusts; the PC has none. Use a trusted Wi-Fi or the phone's hotspot. |
+| Connection drops | Environmental constraint 2: stay stable during temporary drops | The phone shows "Cannot reach the PC" and the user tries again; there is no offline mode or queue of pending actions. | Prototype scope. |
+| Platforms | NFR-08: two latest versions of common web browsers + responsive mobile interface | **Desktop app (built and tested on Windows and Linux) + Android app.** No web version and no iPhone app. | The brief allows any architecture; Android was the owner's choice for the phone. |
+| Android version | – | The APK targets **Android 16 (SDK 36)**. It installs and runs on newer phones too. | Apps targeting Android 17 need an extra "local network" permission to reach the PC; without it pairing times out. |
+| App signing | – | The downloadable APK is **debug-signed**, so Android warns about an unknown developer. Not published on Google Play. | Demo build; a release key is not needed for the course. |
+| Roles on the phone | – | Campus users, security officers and visitors. **Administrators and university management use the desktop app only.** | Owner's decision. |
+
+### 8.2 External systems and hardware (all simulated, Phase 1 out-of-scope list)
+
+| External system | Prototype |
+|---|---|
+| RFID readers, QR scanners, gate barriers | Desktop **Simulator › Gate scanner**: the credential is typed or picked. The security officer's handheld verifier (desktop and phone) also takes typed RFID numbers / QR text. **No camera scanning** of QR codes or licence plates (FR-16, FR-36 "scan"); plates are typed. |
+| Parking sensors | **Simulator › Parking sensors**: car arrives / leaves, sensor offline / online. |
+| Payment gateway (cards, Fawry, mobile wallet) | Simulated gateway; the tester chooses its response (approve, decline, timeout, unavailable). **No money moves.** |
+| SMS and e-mail | Messages go to **Simulator › SMS / e-mail outbox** (including verification and reset codes); nothing is really sent. |
+| University directory | A built-in list of demo students and staff (`UniversityDirectory`). |
+| Navigation service | Built-in text directions between campus landmarks and zones; no real map service or GPS. |
+| Time | **Simulator › Clock** moves the time forward to demonstrate grace periods, overdue fines and lock-outs. |
+
+### 8.3 Smaller differences from the use cases and acceptance tests
+
+| Topic | Documents | Prototype |
+|---|---|---|
+| Full name at registration | UC-01 step 2 and AT-01 list the full name as an input | The name is **taken from the university directory** record that matches the ID and e-mail, so it cannot be mistyped. |
+| Visitor QR code | UC-08 step 4: "unique **encrypted** QR code" | The QR code is **signed** (tamper-proof: an altered code is rejected) but its content (pass ID, validity period) is readable, not encrypted. |
+| Data storage | Security / regulatory constraints: personal data securely stored | JSON files in the `data` folder on the PC. **Passwords are stored only as SHA-256 hashes salted with the user ID** (never in plain text); the other files are readable by anyone with access to that PC. |
+
+### 8.4 Non-functional requirements that are not demonstrated
+
+| NFR | Status |
+|---|---|
+| NFR-01, NFR-02 (response times) | Responses are effectively instant with the demo data, but **no load test** was run. |
+| NFR-06 (99.5 % availability) | Not applicable to a single-PC prototype. |
+| NFR-07 (90 % of first-time students register within 5 minutes) | **No usability test** with students was carried out. |
+| NFR-09 (daily backup and restore) | **No automatic backup.** Copy the `data` folder to back up; *File › Reset demo data* restores the demo data. |
+
