@@ -69,12 +69,15 @@ verification codes).
 The JSON library (nlohmann/json) and the QR-code generator (Nayuki) are bundled in `third_party/`.
 
 ### Windows – ready-made program (no building)
-GitHub builds the Windows program automatically whenever the code changes
-(`.github/workflows/windows-app.yml`), and runs the automated tests first:
-1. Open the repository on GitHub → **Actions** tab → **Windows app**.
-2. Click the newest run with a green tick and download **erkenly-windows** under
-   **Artifacts** (sign in to GitHub first).
-3. Unzip it anywhere and double-click `Erkenly.exe` – all Qt files are included.
+Download **Erkenly-Windows.zip** from the repository's
+[**Releases**](https://github.com/Abdul-rahmanAhmed/Phase3_Doaa_T9/releases/latest) page
+(no GitHub account needed), unzip it anywhere and double-click `Erkenly.exe` – all Qt
+files are included.
+
+The newest build of every change is also on the **Actions** tab → **Windows app** → newest
+run with a green tick → **erkenly-windows** under *Artifacts* (sign in to GitHub; kept for
+90 days). Both are built by `.github/workflows/windows-app.yml`, which runs the automated
+tests first.
 
 The "Download ZIP" of the repository contains only source code; it has no program in it.
 
@@ -156,17 +159,17 @@ phones (they have to pair again). The connection setting is remembered, so the s
 starts by itself the next time the desktop app opens.
 
 ### Getting the Android app (APK) without building it
-GitHub builds the APK automatically whenever the code changes
-(`.github/workflows/android-apk.yml`):
-1. Open the repository on GitHub → **Actions** tab → **Android APK**.
-2. Click the newest run with a green tick, scroll down to **Artifacts** and download
-   **erkenly-android-apk** (you must be signed in to GitHub). It is a ZIP containing `Erkenly.apk`.
-3. Copy `Erkenly.apk` to the phone and open it; allow *Install unknown apps* when asked.
+1. Download **Erkenly-Android.apk** from the repository's
+   [**Releases**](https://github.com/Abdul-rahmanAhmed/Phase3_Doaa_T9/releases/latest) page
+   (no GitHub account needed). The newest build of every change is also on the **Actions**
+   tab → **Android APK** → newest green run → **erkenly-android-apk** (sign in; kept for 90 days).
+2. Copy the `.apk` to the phone and open it; allow *Install unknown apps* when asked.
    Android may warn that the app is from an unknown developer – it is the debug-signed
    demo build, choose to install anyway.
 
-Downloaded files are kept by GitHub for 90 days; a new run can be started any time with
-**Run workflow** on the same page.
+**Publishing a new release:** Actions tab → **Release** → *Run workflow*, enter a new
+version such as `v1.1`. It builds both programs, runs the tests and attaches the files
+to a new release (`.github/workflows/release.yml`).
 
 ### Building the Android app from the command line (no Qt Creator)
 One-time setup on Windows (paths match an installation in `F:\Qt`; adapt them if yours differ):

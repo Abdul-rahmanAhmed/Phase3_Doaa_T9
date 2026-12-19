@@ -1,0 +1,55 @@
+# Publishes a GitHub Release with the ready-made Windows program and the Android app.
+# Start it from the Actions tab: "Release" -> "Run workflow" (enter a version such as v1.0).
+# Unlike Actions artifacts, Release files never expire and can be downloaded without signing in.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag for the release (e.g. v1.0)"
+        required: true
+        default: "v1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    uses: ./.github/workflows/windows-app.yml
+  android:
+    uses: ./.github/workflows/android-apk.yml
+
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Prepare the files
+        run: |
+          mkdir -p release
+          mv artifacts/erkenly-windows artifacts/Erkenly-Windows
+          (cd artifacts && zip -q -r ../release/Erkenly-Windows.zip Erkenly-Windows)
+          cp artifacts/erkenly-android-apk/Erkenly.apk release/Erkenly-Android.apk
+          ls -l release
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          cat > notes.md <<'NOTES'
+          Ready-made programs of **Erkenly – Smart Campus Parking & Permit Management System** (Phase 3, Team T9).
+
+          - **Erkenly-Windows.zip** – the desktop program. Unzip anywhere and double-click `Erkenly.exe` (all Qt files are included). Demo data is created in a `data` folder next to it; the demo accounts are listed on the login screen.
+          - **Erkenly-Android.apk** – the phone app. Copy it to an Android phone and open it (allow *Install unknown apps*). It connects to the desktop program over the same Wi-Fi: on the PC press **Mobile → Turn on**, then type the address and pairing code it shows.
+
+          Built from this release's commit; the 59 automated tests passed in the same run. See the README for details and `docs/DESIGN.md` Section 8 for the prototype's limitations.
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create "$TAG" release/Erkenly-Windows.zip release/Erkenly-Android.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Erkenly $TAG – Phase 3" --notes-file notes.md
