@@ -8,6 +8,7 @@ on:
     paths-ignore: ["docs/**", "**.md"]
   pull_request:
   workflow_dispatch:
+  workflow_call:   # used by release.yml
 
 env:
   QT_VERSION: "6.12.1"            # Qt for the phone app; it does not have to match the PC's Qt
