@@ -93,8 +93,8 @@ AppPage {
         standardButtons: Dialog.Save | Dialog.Cancel
         ColumnLayout {
             anchors.fill: parent
-            TextField { id: editModel; Layout.fillWidth: true; placeholderText: qsTr("Model") }
-            TextField { id: editColor; Layout.fillWidth: true; placeholderText: qsTr("Colour") }
+            TextField { id: editModel; Layout.fillWidth: true; placeholderText: qsTr("Model"); inputMethodHints: Qt.ImhNoPredictiveText }
+            TextField { id: editColor; Layout.fillWidth: true; placeholderText: qsTr("Colour"); inputMethodHints: Qt.ImhNoPredictiveText }
         }
         onAccepted: api.post("/api/vehicles/update", { vehicleId: vehicleId, model: editModel.text, color: editColor.text },
                              function(ok, response) { banner.show(ok, response.message); page.refresh() })

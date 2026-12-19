@@ -7,16 +7,16 @@ AppPage {
     title: qsTr("Reset password")
 
     Card {
-        TextField { id: emailField; Layout.fillWidth: true; placeholderText: qsTr("University e-mail"); inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase }
+        TextField { id: emailField; Layout.fillWidth: true; placeholderText: qsTr("University e-mail"); inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText }
         Button {
             Layout.fillWidth: true
             flat: true
             text: qsTr("E-mail me a reset code")
             onClicked: api.post("/api/reset/request", { email: emailField.text }, function(ok, response) { banner.show(ok, response.message) })
         }
-        TextField { id: code; Layout.fillWidth: true; placeholderText: qsTr("Reset code"); inputMethodHints: Qt.ImhDigitsOnly; maximumLength: 6 }
-        TextField { id: password; Layout.fillWidth: true; placeholderText: qsTr("New password"); echoMode: TextInput.Password }
-        TextField { id: confirm; Layout.fillWidth: true; placeholderText: qsTr("Confirm new password"); echoMode: TextInput.Password }
+        TextField { id: code; Layout.fillWidth: true; placeholderText: qsTr("Reset code"); inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhNoPredictiveText; maximumLength: 6 }
+        TextField { id: password; Layout.fillWidth: true; placeholderText: qsTr("New password"); echoMode: TextInput.Password; inputMethodHints: Qt.ImhNoPredictiveText }
+        TextField { id: confirm; Layout.fillWidth: true; placeholderText: qsTr("Confirm new password"); echoMode: TextInput.Password; inputMethodHints: Qt.ImhNoPredictiveText }
         Banner { id: banner }
         Button {
             Layout.fillWidth: true

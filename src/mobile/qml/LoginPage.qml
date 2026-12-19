@@ -30,10 +30,11 @@ AppPage {
             id: email
             Layout.fillWidth: true
             placeholderText: qsTr("University e-mail")
-            inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase
+            inputMethodHints: Qt.ImhEmailCharactersOnly | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
         }
         TextField {
             id: password
+            inputMethodHints: Qt.ImhNoPredictiveText
             Layout.fillWidth: true
             placeholderText: qsTr("Password")
             echoMode: TextInput.Password

@@ -19,7 +19,7 @@ TabPage {
                 id: plate
                 Layout.fillWidth: true
                 placeholderText: qsTr("Enter the plate")
-                inputMethodHints: Qt.ImhUppercaseOnly
+                inputMethodHints: Qt.ImhUppercaseOnly | Qt.ImhNoPredictiveText
                 onTextEdited: lookupBanner.clear()
             }
             Button {
@@ -46,6 +46,7 @@ TabPage {
         }
         TextArea {
             id: description
+            inputMethodHints: Qt.ImhNoPredictiveText
             Layout.fillWidth: true
             Layout.preferredHeight: 90
             placeholderText: qsTr("Description")

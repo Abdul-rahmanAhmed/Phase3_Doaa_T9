@@ -17,14 +17,14 @@ AppPage {
             id: address
             Layout.fillWidth: true
             placeholderText: qsTr("PC address, e.g. 192.168.1.20")
-            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhUrlCharactersOnly
+            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhUrlCharactersOnly | Qt.ImhNoPredictiveText
             text: api.serverUrl.replace("http://", "").replace(":8765", "")
         }
         TextField {
             id: code
             Layout.fillWidth: true
             placeholderText: qsTr("6-digit pairing code")
-            inputMethodHints: Qt.ImhDigitsOnly
+            inputMethodHints: Qt.ImhDigitsOnly | Qt.ImhNoPredictiveText
             maximumLength: 6
         }
         Banner { id: banner }
@@ -32,12 +32,17 @@ AppPage {
             Layout.fillWidth: true
             text: busy ? qsTr("Connecting...") : qsTr("Connect")
             highlighted: true
-            enabled: !busy && address.text.length > 0 && code.text.length === 6
+            enabled: !busy
             property bool busy: false
             onClicked: {
-                busy = true
+                Qt.inputMethod.commit()   // take over anything the keyboard is still holding back
                 banner.clear()
-                api.pair(address.text, code.text, function(ok, response) {
+                var pcAddress = address.text.trim()
+                var pairingCode = code.text.replace(/\s/g, "")
+                if (pcAddress.length === 0) { banner.show(false, qsTr("Type the PC address shown in the PC's Mobile window.")); return }
+                if (!/^[0-9]{6}$/.test(pairingCode)) { banner.show(false, qsTr("The pairing code has 6 digits.")); return }
+                busy = true
+                api.pair(pcAddress, pairingCode, function(ok, response) {
                     busy = false
                     if (!ok) { banner.show(false, response.message); return }
                     app.loadMeta()
