@@ -68,7 +68,17 @@ verification codes).
 
 The JSON library (nlohmann/json) and the QR-code generator (Nayuki) are bundled in `third_party/`.
 
-### Windows – Qt Creator (easiest)
+### Windows – ready-made program (no building)
+GitHub builds the Windows program automatically whenever the code changes
+(`.github/workflows/windows-app.yml`), and runs the automated tests first:
+1. Open the repository on GitHub → **Actions** tab → **Windows app**.
+2. Click the newest run with a green tick and download **erkenly-windows** under
+   **Artifacts** (sign in to GitHub first).
+3. Unzip it anywhere and double-click `Erkenly.exe` – all Qt files are included.
+
+The "Download ZIP" of the repository contains only source code; it has no program in it.
+
+### Windows – Qt Creator
 1. Install Qt 6 with the Qt Online Installer (select a *MSVC* or *MinGW* kit and *Qt Creator*).
 2. Qt Creator → **File › Open File or Project…** → choose `CMakeLists.txt`.
 3. Select the kit, then press **Run** (green arrow).
