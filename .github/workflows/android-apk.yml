@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 env:
-  QT_VERSION: "6.12.1"            # same Qt version as the team's Windows PCs
+  QT_VERSION: "6.12.1"            # Qt for the phone app; it does not have to match the PC's Qt
   NDK_VERSION: "27.2.12479018"    # Android NDK r27c
 
 jobs:

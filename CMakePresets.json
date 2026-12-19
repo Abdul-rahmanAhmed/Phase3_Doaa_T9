@@ -5,7 +5,7 @@
       "name": "erkenly-debug",
       "displayName": "Erkenly Debug (GCC 13 + Qt 6)",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}",
+      "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_C_COMPILER": "F:/Qt/Tools/mingw1310_64/bin/gcc.exe",

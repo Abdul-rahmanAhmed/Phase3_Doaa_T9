@@ -16,3 +16,38 @@ data/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Building in the project folder itself (e.g. an old preset or Qt Creator) leaves
+# these behind; they must never be committed - GitHub Actions builds the programs.
+*.exe
+*.dll
+*.a
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/CTestTestfile.cmake
+/build.ninja
+/.ninja_deps
+/.ninja_log
+/compile_commands.json
+/*_autogen/
+/_deps/
+/Testing/
+/lib/
+/erkenly_tests_*.cmake
+/cmake_test_discovery_*.json
+/qtcsettings.cmake
+/aqtinstall.log
+/.cmake/
+/.qt/
+/.qtc_clangd/
+/.qtcreator/
+# Qt runtime folders copied by windeployqt
+/generic/
+/iconengines/
+/imageformats/
+/networkinformation/
+/platforms/
+/styles/
+/tls/
+/translations/

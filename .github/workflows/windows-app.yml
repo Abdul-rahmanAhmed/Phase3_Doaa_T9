@@ -1,0 +1,66 @@
+# Builds the Erkenly desktop program for Windows on GitHub's servers and runs the tests.
+# Download it from the Actions tab: open the latest run, then "erkenly-windows",
+# unzip it anywhere and double-click Erkenly.exe (all Qt files are included).
+name: Windows app
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  QT_VERSION: "6.10.0"        # same Qt as the team PC
+  MINGW_TOOL: "mingw1310"     # MinGW 13.1, the compiler that comes with Qt 6.10
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Qt and the MinGW compiler
+        run: |
+          pip install --quiet "aqtinstall>=3.3" ninja
+          python -m aqt install-qt windows desktop "$QT_VERSION" win64_mingw -O "$RUNNER_TEMP/Qt"
+          python -m aqt install-tool windows desktop "tools_$MINGW_TOOL" "qt.tools.win64_$MINGW_TOOL" -O "$RUNNER_TEMP/Qt"
+          ls "$RUNNER_TEMP/Qt/Tools"
+          echo "$RUNNER_TEMP/Qt/Tools/${MINGW_TOOL}_64/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/Qt/$QT_VERSION/mingw_64/bin" >> "$GITHUB_PATH"
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_PREFIX_PATH="$(cygpath -m "$RUNNER_TEMP/Qt/$QT_VERSION/mingw_64")"
+
+      - name: Build
+        run: |
+          # GitHub's Windows machines have other MinGW versions installed; put the runtime
+          # DLLs of our compiler next to the programs so the right ones are loaded.
+          MINGW_BIN="$RUNNER_TEMP/Qt/Tools/${MINGW_TOOL}_64/bin"
+          cp "$MINGW_BIN"/libstdc++-6.dll "$MINGW_BIN"/libgcc_s_seh-1.dll "$MINGW_BIN"/libwinpthread-1.dll build/
+          which g++ && g++ --version | head -n 1
+          cmake --build build
+
+      - name: Automated tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Package Erkenly.exe with the Qt files it needs
+        run: |
+          mkdir dist
+          cp build/Erkenly.exe dist/
+          windeployqt --release --compiler-runtime dist/Erkenly.exe
+          printf 'Erkenly desktop app (built %s from %s).\r\nDouble-click Erkenly.exe. The demo data is created in the "data" folder next to it.\r\n' \
+            "$(date -u +%Y-%m-%d)" "${GITHUB_SHA::7}" > dist/README.txt
+          ls dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erkenly-windows
+          path: dist/
+          if-no-files-found: error

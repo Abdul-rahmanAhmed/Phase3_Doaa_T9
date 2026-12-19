@@ -68,7 +68,17 @@ verification codes).
 
 The JSON library (nlohmann/json) and the QR-code generator (Nayuki) are bundled in `third_party/`.
 
-### Windows – Qt Creator (easiest)
+### Windows – ready-made program (no building)
+GitHub builds the Windows program automatically whenever the code changes
+(`.github/workflows/windows-app.yml`), and runs the automated tests first:
+1. Open the repository on GitHub → **Actions** tab → **Windows app**.
+2. Click the newest run with a green tick and download **erkenly-windows** under
+   **Artifacts** (sign in to GitHub first).
+3. Unzip it anywhere and double-click `Erkenly.exe` – all Qt files are included.
+
+The "Download ZIP" of the repository contains only source code; it has no program in it.
+
+### Windows – Qt Creator
 1. Install Qt 6 with the Qt Online Installer (select a *MSVC* or *MinGW* kit and *Qt Creator*).
 2. Qt Creator → **File › Open File or Project…** → choose `CMakeLists.txt`.
 3. Select the kit, then press **Run** (green arrow).
@@ -160,7 +170,7 @@ Downloaded files are kept by GitHub for 90 days; a new run can be started any ti
 One-time setup on Windows (paths match an installation in `F:\Qt`; adapt them if yours differ):
 
 1. **Qt for Android** – run `F:\Qt\MaintenanceTool.exe` → *Add or remove components* →
-   *Qt 6.12.1* → tick **Android** (the `arm64-v8a` build is the one modern phones need).
+   *Qt 6.10.0* (the version installed on the team PC) → tick **Android** (the `arm64-v8a` build is the one modern phones need).
 2. **JDK 17** – install e.g. Eclipse Temurin 17 and set `JAVA_HOME` to its folder.
 3. **Android SDK + NDK** – download the *Android command-line tools* from
    <https://developer.android.com/studio#command-tools>, unzip them to
@@ -173,14 +183,14 @@ One-time setup on Windows (paths match an installation in `F:\Qt`; adapt them if
    ```
    The exact SDK platform and NDK versions each Qt release expects are listed on
    <https://doc.qt.io/qt-6/android-getting-started.html> – if the page names different
-   versions for Qt 6.12, install those instead (and use that NDK folder below).
+   versions for your Qt version, install those instead (and use that NDK folder below).
 
 Build the APK (Command Prompt, in the repository folder):
 ```bash
 set PATH=F:\Qt\Tools\CMake_64\bin;F:\Qt\Tools\Ninja;%PATH%
 ```
 ```bash
-F:\Qt\6.12.1\android_arm64_v8a\bin\qt-cmake.bat -S . -B build-android -G Ninja -DCMAKE_BUILD_TYPE=Debug -DQT_HOST_PATH=F:\Qt\6.12.1\mingw_64 -DANDROID_SDK_ROOT=C:\Android\sdk -DANDROID_NDK_ROOT=C:\Android\sdk\ndk\27.2.12479018
+F:\Qt\6.10.0\android_arm64_v8a\bin\qt-cmake.bat -S . -B build-android -G Ninja -DCMAKE_BUILD_TYPE=Debug -DQT_HOST_PATH=F:\Qt\6.10.0\mingw_64 -DANDROID_SDK_ROOT=C:\Android\sdk -DANDROID_NDK_ROOT=C:\Android\sdk\ndk\27.2.12479018
 ```
 ```bash
 cmake --build build-android --target apk
